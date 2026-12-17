@@ -1,0 +1,21 @@
+{
+ "season": 2026,
+ "week": 15,
+ "generated_utc": "2026-12-17T14:22:42.014146+00:00",
+ "champion": "10_ensemble",
+ "dev_brier": {
+  "01_original_weighted": 0.25,
+  "02_optimised_weighted": 0.24999,
+  "03_elo": 0.25051,
+  "04_opp_adjusted_epa": 0.25,
+  "05_regularised_regression": 0.24863,
+  "06_gradient_boosting": 0.25014,
+  "07_random_forest": 0.24998,
+  "08_bayesian_hierarchical": 0.25031,
+  "09_market_adjusted_margin": 0.24863,
+  "10_ensemble": 0.25021
+ },
+ "champion_has_dev_skill": false,
+ "started_games_excluded": [],
+ "line_source": "nflverse consensus spread_line at build time (not the CBS contest line)"
+}

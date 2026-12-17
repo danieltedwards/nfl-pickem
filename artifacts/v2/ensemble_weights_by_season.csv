@@ -1,0 +1,12 @@
+season,eligible,w[01_original_weighted],w[02_optimised_weighted],w[03_elo],w[04_opp_adjusted_epa],w[05_regularised_regression],w[06_gradient_boosting],w[07_random_forest],w[08_bayesian_hierarchical],w[09_market_adjusted_margin]
+2016,"02_optimised_weighted,03_elo,05_regularised_regression,06_gradient_boosting,08_bayesian_hierarchical,09_market_adjusted_margin",0.0,1.5027718246127524,0.7267896770865002,0.0,1.0975897124946108,0.2446769232070517,0.0,2.0738975937744177,0.04037829721456085
+2017,"05_regularised_regression,09_market_adjusted_margin",0.0,0.0,0.0,0.0,0.6120150491505628,0.0,0.0,0.0,0.5823307008536178
+2018,"05_regularised_regression,09_market_adjusted_margin",0.0,0.0,0.0,0.0,0.5108570941542534,0.0,0.0,0.0,1.0210553997725207
+2019,"02_optimised_weighted,05_regularised_regression,09_market_adjusted_margin",0.0,0.31985072110738977,0.0,0.0,0.6064657001006906,0.0,0.0,0.0,0.7559003101684829
+2020,"02_optimised_weighted,05_regularised_regression,09_market_adjusted_margin",0.0,0.0,0.0,0.0,0.5211724754474418,0.0,0.0,0.0,0.9784711956282652
+2021,"02_optimised_weighted,05_regularised_regression,09_market_adjusted_margin",0.0,0.0,0.0,0.0,0.5143631844052686,0.0,0.0,0.0,0.7835659500643299
+2022,"02_optimised_weighted,05_regularised_regression,06_gradient_boosting,09_market_adjusted_margin",0.0,0.9760643173662726,0.0,0.0,0.31525782124331075,0.0,0.0,0.0,1.1586455850892987
+2023,"02_optimised_weighted,04_opp_adjusted_epa,05_regularised_regression,09_market_adjusted_margin",0.0,1.1404420067285121,0.0,0.08877259662757156,0.615225057318249,0.0,0.0,0.0,0.7509954938832638
+2024,"02_optimised_weighted,05_regularised_regression,06_gradient_boosting,09_market_adjusted_margin",0.0,0.422249605617112,0.0,0.0,0.8440918930925353,0.0,0.0,0.0,0.37720362436061844
+2025,"02_optimised_weighted,05_regularised_regression,09_market_adjusted_margin",0.0,0.0,0.0,0.0,0.9093900373441041,0.0,0.0,0.0,0.3733700075377304
+2026,"05_regularised_regression,09_market_adjusted_margin",0.0,0.0,0.0,0.0,0.8365705235471973,0.0,0.0,0.0,0.3601582748113303

@@ -2,6 +2,34 @@
 
 A reproducible research and weekly prediction engine. It ranks both sides of every NFL game against the spread and picks the five strongest games each week. Results reports: `artifacts/reports/FINAL_REPORT.md`. Pre-declared protocol: `docs/EVALUATION_PLAN.md`.
 
+## V2.0 (ten competing engines) — current
+
+V1.0 is preserved unchanged: its code still runs (`python -m nfl_pickem ...`), and its configs, champion, reports and
+Week 15 picks are frozen with checksums in `artifacts/v1_frozen/`. V2 lives in `src/nfl_pickem/v2/`.
+
+Weekly (before the first kickoff of the week; about 6 minutes in total):
+
+```bash
+PYTHONPATH=src python -m nfl_pickem.v2 build --refresh-current 2026   # fresh nflverse data -> V2 features
+PYTHONPATH=src python -m nfl_pickem.v2 run                            # 10 engines, walk-forward, ensemble (~4 min)
+PYTHONPATH=src python -m nfl_pickem.v2 predict --season 2026 --week 16
+# after the week's games:
+PYTHONPATH=src python -m nfl_pickem.v2 settle --season 2026 --week 16
+PYTHONPATH=src python -m nfl_pickem.v2 report                         # optional: audits + comparative report
+```
+
+* Board: `artifacts/v2/live/board_<season>_w<week>.md`. It shows the champion (ensemble) picks, the V1 picks,
+  every engine's top five and every game for every engine (projected spread, expected cover margin, P(cover), SD).
+* Frozen picks: `artifacts/v2/live/picks_*.csv`. `predict` does not overwrite a frozen week unless you pass `--refreeze`.
+* Prospective record for V1 and all ten V2 engines: `artifacts/v2/live/prospective_tracker.csv`.
+* Full comparison: `artifacts/v2/V2_COMPARATIVE_REPORT.md`. Protocol: `docs/V2_EVALUATION_PLAN.md`.
+* The feature set is frozen in `configs/v2_feature_set.json`. Changing it means a new version, not a weekly tweak.
+
+Honest status: the market-adjusted and regularised-regression engines went 409-343 and 408-343 (54.4%) on top-five picks in
+2016–2026. That gives p ≈ 0.01 against 50%, or about 0.1 after allowing for ten engines tested. Their probability calibration is only
+slightly better than a coin (Brier 0.2486 vs 0.2500), and the ensemble's is not better at all. This is an improvement on V1's 46%,
+but well short of the 46/70 (66%) goal.
+
 ## Install
 
 ```bash

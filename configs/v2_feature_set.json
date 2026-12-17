@@ -1,0 +1,18 @@
+{
+ "removed_groups": [
+  "divisional",
+  "indoor_outdoor",
+  "injury_snaps",
+  "off_def_matchup",
+  "pass_matchup",
+  "playoff",
+  "pressure",
+  "pyth_luck",
+  "qb_situational",
+  "raw_epa_no_garbage_filter",
+  "recent_form",
+  "sos_epa_sr"
+ ],
+ "rule": "market-ridge, >=4/6 dev seasons and mean Brier improves on removal",
+ "frozen_utc": "2026-12-17T14:10Z"
+}
