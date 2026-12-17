@@ -1,5 +1,7 @@
 # GRIDIRON OS
 
+**Live site (GitHub Pages, free): https://danieltedwards.github.io/nfl-pickem/**
+
 GRIDIRON OS is a web dashboard over the nfl-pickem engines. It covers V1 frozen, V2's ten engines, the retrospective 50–20 configuration and any custom configurations you build. Every number on every page comes from the stored engine outputs or from a job you run. The only hand-entered values are your contest lines, your selections and your settings.
 
 ![Command Center](screenshots/command.png)
@@ -51,6 +53,27 @@ JSON API: `/api/models`, `/api/board?model=&season=&week=`, `/api/records?model=
 
 ## Architecture
 
+GRIDIRON OS runs in two forms from the same engine code. The **free static site** is the default; the server version is optional.
+
+### Static site (GitHub Pages + GitHub Actions) — free
+
+```
+GitHub Actions (scheduled + on demand)                   GitHub Pages (static files)
+  refresh.yml   nflverse → features → 10 engines →          index.html, app.js, core.js
+                version → grade → weather → QB scenarios    data/meta.json, games.json,
+  custom-backtest.yml / study.yml / sensitivity.yml /       pred/<model>.json, studies/, week/
+  designate.yml   → commit results → pages.yml ──export──▶
+Browser: selection, records, contest-line re-pricing, win distributions, parlays (core.js)
+         settings, contest spreads, saved boards → localStorage (export/import in Settings)
+```
+
+* **Computed in the browser** (`src/nfl_pickem/web/static/core.js`): pick selection with locks, rejections and forced sides; records; repricing at contest spreads with each model's own link; exact win distributions; parlay math. `tests/test_web.py` runs this JavaScript under Node and checks it against the Python engine: identical records, selections and perfect weeks; probabilities within 10⁻¹¹.
+* **Computed in GitHub Actions**: anything that needs fitting. The refresh runs on a schedule: Tue 14:11, Thu 19:11, Sat 17:11 and Sun 15:11 UTC. Custom backtests, studies, sensitivity scenarios and designating the official version run on demand; their links are on the relevant pages.
+* **Committed to git** (auditable history): prediction versions, the tracker, the data manifest, weather forecasts, studies, custom models and sensitivity results. The large, regenerable engine state (the raw nflverse cache, processed features and walk-forward outputs) lives in an Actions cache restored by every workflow. If that cache expires (it is unused for 7 days), the next refresh rebuilds it from nflverse.
+* **Built by** `python -m nfl_pickem.web export --out site`, in about 7 s and 5 MB.
+
+### Server version (optional: FastAPI + SQLite + job worker)
+
 ```
 browser ──HTTP──> FastAPI (uvicorn, 1 process)
                     ├─ Jinja2 server-rendered pages, vanilla JS, inline SVG charts (no CDN, no build step)
@@ -85,6 +108,24 @@ Environment variables:
 
 ## Deploy
 
+### GitHub Pages (free; this is the live site)
+
+One-time setup, in the GitHub web UI (repository settings cannot be changed from Claude's session):
+1. **Make the repository public.** Settings → General → Danger Zone → Change visibility → Public. On a free account, Pages requires a public repository.
+2. **Turn on Pages.** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+3. **Run the first refresh.** Actions tab → enable workflows if asked → **Refresh data and predictions** → Run workflow. The first run downloads about 380 MB of nflverse data and takes about 15 minutes, then publishes the site.
+
+After that:
+* every push to `main` republishes the site;
+* the refresh runs four times a week;
+* custom backtests, studies and scenarios are "Run workflow" buttons linked from the app.
+
+**Cost:** free. Public repositories get unlimited GitHub Actions minutes.
+
+**Note:** with a public repository, the code, predictions and results are public, and so is the site.
+
+### Server version (optional)
+
 The container is defined by `Dockerfile` and `deploy/entrypoint.sh`. On boot, the entrypoint seeds the persistent disk from the image without overwriting anything already there. Prediction versions, refreshed data, saved boards and job results therefore survive redeploys, and new files shipped in the image are added.
 
 **Render (recommended, ~$25/month for 2 GB + $1.25 for a 5 GB disk):**
@@ -98,7 +139,7 @@ Measured in this container: the idle web process uses ~200 MB. A full refresh ad
 
 **Any VM:** `docker build -t gridiron . && docker run -d -p 8000:8000 -v gridiron:/var/gridiron -e GRIDIRON_PASSWORD=… gridiron`.
 
-Weekly use: before the first kickoff, Data Center → **Refresh data** (this rebuilds features, reruns the engines and saves a new immutable version), then enter your contest lines on the Board. After the games, refresh again and the tracker grades the official version.
+Weekly use (server version): before the first kickoff, Data Center → **Refresh data** (this rebuilds features, reruns the engines and saves a new immutable version), then enter your contest lines on the Board. After the games, refresh again and the tracker grades the official version.
 
 ## Limitations (read before using the picks)
 
@@ -113,5 +154,9 @@ Weekly use: before the first kickoff, Data Center → **Refresh data** (this reb
 * **QB uncertainty.** Before the lock, the expected QB is wrong about 13% of the time, and injury statuses (Friday reports) often arrive after early-week predictions. Re-run a prediction late in the week; older versions are kept.
 * **Different refit schedules.** The tree baselines (gradient boosting, random forest) refit at a different cadence from the linear engines, so their sensitivity refits are approximate.
 * **Prospective record.** It starts with 2026 Week 15 and is empty until those games are graded.
-* **Single process.** One web process and one job at a time; this is designed for a single user or a small group.
+* **Static site.**
+  * Saved boards, contest spreads and settings live in your browser; use Settings → Export to move them between devices.
+  * Fitting jobs run in GitHub Actions and take minutes rather than seconds.
+  * Predictions only change when a refresh runs (four scheduled runs a week, or on demand), so late news between runs is not reflected.
+* **Single process (server version).** One web process and one job at a time; this is designed for a single user or a small group.
 * **Weather source.** Weather needs outbound access to `api.open-meteo.com`, a free API that asks for non-commercial use; other data comes from nflverse GitHub releases. The free tier is rate-limited per IP address; from a shared-IP sandbox the 2026 Week 15 fetch returned "daily API request limit exceeded" (HTTP 429), so no live forecasts have been stored yet. Each attempt, failed or not, is saved append-only and shown in the Matchup Analyzer.

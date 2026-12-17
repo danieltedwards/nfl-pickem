@@ -1,0 +1,40 @@
+name: Sensitivity scenario
+on:
+  workflow_dispatch:
+    inputs:
+      game: {description: "Game id, e.g. 2026_15_NO_TB", required: true}
+      qb_team: {description: "Team whose starting QB changes (e.g. NO)", required: false, default: ""}
+      qb_id: {description: "That QB's id (shown in the Matchup Analyzer)", required: false, default: ""}
+      temp: {description: "Game-time temperature, deg F", required: false, default: ""}
+      inj_side: {description: "Injury: home or away (blank = none)", required: false, default: ""}
+      inj_pos: {description: "Injured player's position", required: false, default: "WR"}
+      inj_status: {description: "Out / Doubtful / Questionable", required: false, default: "Out"}
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: gridiron-state
+  cancel-in-progress: false
+jobs:
+  scenario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - env:
+          GAME: ${{ inputs.game }}
+          QB_TEAM: ${{ inputs.qb_team }}
+          QB_ID: ${{ inputs.qb_id }}
+          TEMP: ${{ inputs.temp }}
+          INJ_SIDE: ${{ inputs.inj_side }}
+          INJ_POS: ${{ inputs.inj_pos }}
+          INJ_STATUS: ${{ inputs.inj_status }}
+        run: >-
+          PYTHONPATH=src python -m nfl_pickem.web sensitivity --game "$GAME" --qb-team "$QB_TEAM" --qb-id "$QB_ID"
+          --temp "$TEMP" --inj-side "$INJ_SIDE" --inj-pos "$INJ_POS" --inj-status "$INJ_STATUS"
+      - run: deploy/commit.sh "Sensitivity scenario" artifacts/app/sensitivity
+  publish:
+    needs: scenario
+    uses: ./.github/workflows/pages.yml

@@ -1,0 +1,32 @@
+name: Designate official version
+on:
+  workflow_dispatch:
+    inputs:
+      season: {description: Season, required: true}
+      week: {description: Week, required: true}
+      version: {description: "Version id (Data Center)", required: true}
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: gridiron-state
+  cancel-in-progress: false
+jobs:
+  designate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: requirements.lock.txt}
+      - run: pip install -r requirements.lock.txt
+      - env:
+          SEASON: ${{ inputs.season }}
+          WEEK: ${{ inputs.week }}
+          VERSION: ${{ inputs.version }}
+        run: PYTHONPATH=src python -m nfl_pickem.web designate --season "$SEASON" --week "$WEEK" --version "$VERSION"
+      - run: deploy/commit.sh "Designate official prediction version" artifacts/v2/live/versions
+  publish:
+    needs: designate
+    uses: ./.github/workflows/pages.yml

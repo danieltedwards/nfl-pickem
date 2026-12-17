@@ -19,12 +19,18 @@ def build(seasons: list[int], refresh_current: int | None = None) -> pd.DataFram
     V2.mkdir(parents=True, exist_ok=True)
     ingest_v2(list(range(2012, max(seasons) + 1)), refresh_current)
     g = data.build_games(data.load_raw_schedules())
-    ts = pd.read_parquet(paths.PROCESSED / "team_game_stats.parquet")
-    qs = pd.read_parquet(paths.PROCESSED / "qb_game_stats.parquet")
+    # V1 per-game team/QB stats feed the shared base features: rebuild them from play-by-play so new
+    # weeks are included (previously only `python -m nfl_pickem build` refreshed these files).
+    from nfl_pickem.ingest import pbp
+    ts, qs = pbp.build(list(range(2010, max(seasons) + 1)))
     stats.build(list(range(2010, max(seasons) + 1)))
     stats.snap_absences(list(range(2012, max(seasons) + 1)))
     base = builder.build_all(g, ts, qs, seasons, save=False)
     F = f2.build_v2(g, base, seasons, early_lines=f2.early_lines_table(g))
     g.to_parquet(V2 / "games.parquet", index=False)
     F.to_parquet(V2 / "features_v2.parquet", index=False)
+    # Keep the V1 engine's inputs current too (identical to `python -m nfl_pickem build`; V1 uses 2015+),
+    # so the frozen V1 champion and the 50-20 configuration predict new weeks after a refresh.
+    g.to_parquet(paths.PROCESSED / "games.parquet", index=False)
+    base[base.season >= 2015].reset_index(drop=True).to_parquet(paths.PROCESSED / "features.parquet", index=False)
     return F

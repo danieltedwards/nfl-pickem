@@ -1,0 +1,30 @@
+name: Custom backtest
+# Paste the configuration JSON produced by the Prediction Engine Builder page.
+on:
+  workflow_dispatch:
+    inputs:
+      config:
+        description: Configuration JSON from the Prediction Engine Builder
+        required: true
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: gridiron-state
+  cancel-in-progress: false
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - name: Walk-forward backtest
+        env:
+          CONFIG: ${{ inputs.config }}
+        run: PYTHONPATH=src python -m nfl_pickem.web custom --config "$CONFIG"
+      - run: deploy/commit.sh "Custom model backtest" artifacts/app/custom
+  publish:
+    needs: backtest
+    uses: ./.github/workflows/pages.yml

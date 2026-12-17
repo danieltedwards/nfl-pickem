@@ -1,9 +1,9 @@
 # NFL Pick'em ATS engine
 
-> **GRIDIRON OS** — web dashboard over every engine (board, matchup analyzer, pick'em and parlay builders,
-> custom engine builder, backtesting lab, tracker, data center). Run locally with
-> `pip install -r requirements.lock.txt -r requirements-app.txt && PYTHONPATH=src uvicorn nfl_pickem.app.main:app`.
-> Pages, deployment (Render / Fly.io / Docker) and limitations: [`docs/GRIDIRON_OS.md`](docs/GRIDIRON_OS.md).
+> **GRIDIRON OS** — the web dashboard: **https://danieltedwards.github.io/nfl-pickem/** (free on GitHub Pages; data
+> refreshed by GitHub Actions four times a week). Board, matchup analyzer, pick'em and parlay builders, engine builder,
+> backtesting lab, tracker, data center. Architecture, setup, the optional server version and limitations:
+> [`docs/GRIDIRON_OS.md`](docs/GRIDIRON_OS.md).
 
 A reproducible research and weekly prediction engine. It ranks both sides of every NFL game against the spread and picks the five strongest games each week. Results reports: `artifacts/reports/FINAL_REPORT.md`. Pre-declared protocol: `docs/EVALUATION_PLAN.md`.
 

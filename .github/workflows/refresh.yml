@@ -1,0 +1,42 @@
+name: Refresh data and predictions
+# Before/after each NFL week: download nflverse data, rebuild features, run every engine, save an
+# immutable prediction version, grade finished weeks, fetch weather, pre-compute QB scenarios, publish.
+on:
+  schedule:
+    - cron: "11 14 * * 2"   # Tue  ~9am ET: after Monday night, grade the week
+    - cron: "11 19 * * 4"   # Thu ~2pm ET: before Thursday night (the weekly lock)
+    - cron: "11 17 * * 6"   # Sat ~noon ET: after Friday's final injury report
+    - cron: "11 15 * * 0"   # Sun ~10am ET: late QB news before the early games
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: gridiron-state
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - name: Refresh, run engines, save version, grade, weather
+        run: PYTHONPATH=src python -m nfl_pickem.web refresh
+      - name: QB scenarios for flagged starters
+        run: PYTHONPATH=src python -m nfl_pickem.web scenarios || echo "scenarios failed (site still publishes)"
+      - uses: actions/cache/save@v6
+        if: always()
+        with:
+          path: |
+            data/raw
+            data/processed
+            artifacts/v2
+            !artifacts/v2/live
+            artifacts/app/predictions
+          key: gridiron-state-${{ github.run_id }}
+      - run: deploy/commit.sh "Data refresh $(date -u +%Y-%m-%dT%H:%MZ)" artifacts/v2/live artifacts/manifests data/weather artifacts/app/sensitivity
+  publish:
+    needs: refresh
+    uses: ./.github/workflows/pages.yml

@@ -98,12 +98,15 @@ def test_records_are_separated():
     assert set(r) == {"historical", "validation", "prospective"}
 
 
-def test_jobs_run_and_persist(client):
+def test_jobs_run_and_persist(client, tmp_path, monkeypatch):
     from nfl_pickem.app import jobs
+    from nfl_pickem.v2 import investigate
+    monkeypatch.setattr(investigate, "OUT", tmp_path)   # keep committed study results untouched
     jid = jobs.submit("study", {"study": "splits", "args": {}})
     jobs.execute(jid)
     j = store.get_job(jid)
     assert j["status"] == "done" and j["progress"] == 1.0
+    assert (tmp_path / "splits.json").exists()
     jid = jobs.submit("custom_backtest", {"config": {"name": "t", "engine": "weighted", "weights": {"qb_perf": 1.0}, "speed": "m"}})
     jobs.execute(jid)
     j = store.get_job(jid)

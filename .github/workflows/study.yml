@@ -1,0 +1,35 @@
+name: Run study
+on:
+  workflow_dispatch:
+    inputs:
+      study:
+        description: Study to run
+        required: true
+        type: choice
+        options: [selection_counts, rank_performance, market_rank12, splits, thresholds, specialists, playoff_div_features]
+      model:
+        description: "Model id for selection_counts / splits / thresholds (e.g. v2:09_market_adjusted_margin); blank = ensemble"
+        required: false
+        default: ""
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: gridiron-state
+  cancel-in-progress: false
+jobs:
+  study:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - env:
+          STUDY: ${{ inputs.study }}
+          MODEL: ${{ inputs.model }}
+        run: PYTHONPATH=src python -m nfl_pickem.web study --name "$STUDY" --model "$MODEL"
+      - run: deploy/commit.sh "Study re-run" artifacts/app/studies
+  publish:
+    needs: study
+    uses: ./.github/workflows/pages.yml
