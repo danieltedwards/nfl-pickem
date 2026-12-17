@@ -17,6 +17,12 @@ warnings.filterwarnings("ignore")
 
 def build(seasons: list[int], refresh_current: int | None = None) -> pd.DataFrame:
     V2.mkdir(parents=True, exist_ok=True)
+    # Core nflverse files (schedules/scores, play-by-play, injuries, depth charts) and the early-line
+    # snapshot: cached seasons are immutable; the current season and schedules are re-downloaded when
+    # refresh_current is given. (Previously only `python -m nfl_pickem ingest` fetched these.)
+    from nfl_pickem.ingest import sources
+    sources.ingest(list(range(2010, max(seasons) + 1)), refresh=refresh_current is not None, current_season=refresh_current)
+    sources.fetch("sc_lines")
     ingest_v2(list(range(2012, max(seasons) + 1)), refresh_current)
     g = data.build_games(data.load_raw_schedules())
     # V1 per-game team/QB stats feed the shared base features: rebuild them from play-by-play so new

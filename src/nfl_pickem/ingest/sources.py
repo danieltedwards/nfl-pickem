@@ -23,6 +23,9 @@ SOURCES = {
     "pbp": (f"{RELEASE}/pbp/play_by_play_{{season}}.parquet", "play_by_play_{season}.parquet"),
     "injuries": (f"{RELEASE}/injuries/injuries_{{season}}.parquet", "injuries_{season}.parquet"),
     "depth_charts": (f"{RELEASE}/depth_charts/depth_charts_{{season}}.parquet", "depth_charts_{season}.parquet"),
+    # Earlier-in-the-week line snapshot 2013-2020, pinned to the nfldata commit used since V2 (sha256 384039e9...).
+    "sc_lines": ("https://raw.githubusercontent.com/nflverse/nfldata/944afb15133f3921358af9887c0faff36ec1ba59/data/sc_lines.csv",
+                 "sc_lines.csv"),
 }
 MANIFEST = "data_manifest.jsonl"
 
