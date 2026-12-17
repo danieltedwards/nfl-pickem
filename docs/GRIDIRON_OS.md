@@ -114,4 +114,4 @@ Weekly use: before the first kickoff, Data Center → **Refresh data** (this reb
 * **Different refit schedules.** The tree baselines (gradient boosting, random forest) refit at a different cadence from the linear engines, so their sensitivity refits are approximate.
 * **Prospective record.** It starts with 2026 Week 15 and is empty until those games are graded.
 * **Single process.** One web process and one job at a time; this is designed for a single user or a small group.
-* **Weather source.** Weather needs outbound access to `api.open-meteo.com`, a free API that asks for non-commercial use; other data comes from nflverse GitHub releases.
+* **Weather source.** Weather needs outbound access to `api.open-meteo.com`, a free API that asks for non-commercial use; other data comes from nflverse GitHub releases. The free tier is rate-limited per IP address; from a shared-IP sandbox the 2026 Week 15 fetch returned "daily API request limit exceeded" (HTTP 429), so no live forecasts have been stored yet. Each attempt, failed or not, is saved append-only and shown in the Matchup Analyzer.
