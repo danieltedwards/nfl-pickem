@@ -69,7 +69,8 @@ class D:
         return cls(F, hm, line)
 
 
-def walk_forward(d: D, fit_predict, seasons=OOS_SEASONS, weeks=(1, 18), refit_weeks: set | None = None) -> pd.DataFrame:
+def walk_forward(d: D, fit_predict, seasons=OOS_SEASONS, weeks=(1, 18), refit_weeks: set | None = None,
+                 progress=None) -> pd.DataFrame:
     """fit_predict(train_idx, test_idx) -> (mu, sd) arrays for test rows. Refit at every week, or only
     at weeks in refit_weeks (then the latest fit is reused, still using only past data)."""
     F = d.F
@@ -78,7 +79,9 @@ def walk_forward(d: D, fit_predict, seasons=OOS_SEASONS, weeks=(1, 18), refit_we
     out = []
     model_state = {"fp": None}
     keys = F[F.season.isin(seasons) & F.week.between(*weeks)][["season", "week", "lock_utc"]].drop_duplicates(["season", "week"])
-    for r in keys.itertuples():
+    for i, r in enumerate(keys.itertuples()):
+        if progress is not None:
+            progress(i / max(len(keys), 1), f"{r.season} week {r.week}")
         te = np.flatnonzero(((F.season == r.season) & (F.week == r.week)).to_numpy())
         tr = np.flatnonzero(ok & (end <= np.datetime64(pd.Timestamp(r.lock_utc).tz_convert(None))))
         if refit_weeks is None or r.week in refit_weeks or model_state["fp"] is None:

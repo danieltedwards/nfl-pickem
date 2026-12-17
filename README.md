@@ -1,5 +1,10 @@
 # NFL Pick'em ATS engine
 
+> **GRIDIRON OS** — web dashboard over every engine (board, matchup analyzer, pick'em and parlay builders,
+> custom engine builder, backtesting lab, tracker, data center). Run locally with
+> `pip install -r requirements.lock.txt -r requirements-app.txt && PYTHONPATH=src uvicorn nfl_pickem.app.main:app`.
+> Pages, deployment (Render / Fly.io / Docker) and limitations: [`docs/GRIDIRON_OS.md`](docs/GRIDIRON_OS.md).
+
 A reproducible research and weekly prediction engine. It ranks both sides of every NFL game against the spread and picks the five strongest games each week. Results reports: `artifacts/reports/FINAL_REPORT.md`. Pre-declared protocol: `docs/EVALUATION_PLAN.md`.
 
 ## V2.0 (ten competing engines) — current
@@ -20,7 +25,9 @@ PYTHONPATH=src python -m nfl_pickem.v2 report                         # optional
 
 * Board: `artifacts/v2/live/board_<season>_w<week>.md`. It shows the champion (ensemble) picks, the V1 picks,
   every engine's top five and every game for every engine (projected spread, expected cover margin, P(cover), SD).
-* Frozen picks: `artifacts/v2/live/picks_*.csv`. `predict` does not overwrite a frozen week unless you pass `--refreeze`.
+* Every `predict` saves a new immutable, timestamped version in `artifacts/v2/live/versions/<season>_w<week>/` (read-only,
+  `SHA256SUMS`); nothing is overwritten. The official version for a week is the latest one saved before the first kickoff
+  (or one you designate before the lock). Legacy `picks_*.csv` files are kept for reference.
 * Prospective record for V1 and all ten V2 engines: `artifacts/v2/live/prospective_tracker.csv`.
 * Full comparison: `artifacts/v2/V2_COMPARATIVE_REPORT.md`. Protocol: `docs/V2_EVALUATION_PLAN.md`.
 * The feature set is frozen in `configs/v2_feature_set.json`. Changing it means a new version, not a weekly tweak.

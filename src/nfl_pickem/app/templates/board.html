@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% from "_macros.html" import model_select, week_select, res %}
+{% block title %}Weekly Board{% endblock %}{% block h1 %}Weekly Prediction Board · {{ season }} W{{ week }}{% endblock %}
+{% block body %}
+<div class="card"><form class="inline" method="get">{{ model_select(models, model) }}{{ week_select(weeks, season, week) }}<button>Show</button></form></div>
+{% if not board %}<div class="card" style="margin-top:14px"><p class="mut">This model has no predictions for {{ season }} W{{ week }}.</p></div>{% else %}
+<form method="post" action="/board/lines">
+<input type="hidden" name="season" value="{{ season }}"><input type="hidden" name="week" value="{{ week }}"><input type="hidden" name="model" value="{{ model }}">
+<div class="card tw" style="margin-top:14px"><h2>Every game · contest spreads re-price the model's probabilities</h2>
+<table><tr><th>Kickoff</th><th>Matchup</th><th class="num">Market home</th><th>Contest home</th><th class="num">Proj. home spread</th><th class="num">SD</th>
+<th class="num">P(home)</th><th class="num">P(push)</th><th class="num">P(away)</th><th>Model side</th><th class="num">Edge</th><th class="num">Exp. margin</th><th class="num" title="V2 engines with this side in their top 5">Engines</th><th>Result</th></tr>
+{% for r in board %}<tr{% if r.started %} style="opacity:.55"{% endif %}><td class="mut">{{ kick(r.kickoff_utc) }}{% if r.started %} · started{% endif %}</td>
+<td><a href="/matchup?game_id={{ r.game_id }}&model={{ model }}">{{ r.away_team }} @ {{ r.home_team }}</a>{% if r.div_game %} <span class="pill">div</span>{% endif %}</td>
+<td class="num">{{ r.market_home_spread|spread }}</td><td><input class="sp" name="line__{{ r.game_id }}" value="{{ '' if r.contest_home_spread is none else r.contest_home_spread }}" placeholder="{{ r.market_home_spread|spread }}"></td>
+<td class="num">{{ r.proj_home_spread|signed }}</td><td class="num">{{ "%.1f"|format(r.sd) }}</td>
+<td class="num">{{ r.p_home|pct }}</td><td class="num">{{ r.p_push|pct }}</td><td class="num">{{ r.p_away|pct }}</td>
+<td><b>{{ r.pick_team }} {{ r.pick_spread|spread }}</b></td><td class="num">{{ r.edge|pct }}</td><td class="num">{{ r.exp_cover_margin|signed(2) }}</td>
+<td class="num">{{ r.n_engines|int }}/10</td><td>{{ res(r.result) }}</td></tr>{% endfor %}</table>
+<p><button>Save contest spreads</button> <span class="mut">Enter the HOME team's contest spread (e.g. -3.5). Leave blank to use the market line. Every change is kept in an append-only history.</span></p>
+</div></form>
+<div class="note" style="margin-top:14px"><b>Reading the probabilities.</b> P(home) + P(push) + P(away) = 100%. A push is only possible on a whole-number line;
+its probability comes from the model's predictive distribution N(projected margin, SD). P(win) on other pages is <i>unconditional</i> (a push counts as not-a-win);
+the conditional probability P(cover | no push) = P(win) / (1 − P(push)) is shown in the Matchup Analyzer. Edge = P(win) − P(loss), the ranking score.</div>
+{% if line_hist %}<details class="card" style="margin-top:14px"><summary>Contest spread history ({{ line_hist|length }} entries)</summary><table>
+{% for h in line_hist %}<tr><td>{{ h.entered_utc }}</td><td>{{ h.game_id }}</td><td>{{ 'cleared' if h.home_spread is none else h.home_spread|spread }}</td></tr>{% endfor %}</table></details>{% endif %}
+{% endif %}
+{% endblock %}

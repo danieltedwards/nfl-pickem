@@ -1,0 +1,8 @@
+.git
+**/__pycache__
+**/*.pyc
+.pytest_cache
+data/raw
+data/weather
+artifacts/app/state
+docs/screenshots

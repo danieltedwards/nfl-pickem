@@ -1,0 +1,181 @@
+{
+ "by_season": [
+  {
+   "season": 2014,
+   "baseline": 0.24974971842201638,
+   "+ playoff/div x3": 0.2503953091303408,
+   "delta": 0.0006455907083244283
+  },
+  {
+   "season": 2015,
+   "baseline": 0.2488473448301612,
+   "+ playoff/div x3": 0.24918348264354967,
+   "delta": 0.0003361378133884818
+  },
+  {
+   "season": 2016,
+   "baseline": 0.24947342960155688,
+   "+ playoff/div x3": 0.2496187252323281,
+   "delta": 0.00014529563077120278
+  },
+  {
+   "season": 2017,
+   "baseline": 0.2476697996053306,
+   "+ playoff/div x3": 0.24810181502533468,
+   "delta": 0.0004320154200040949
+  },
+  {
+   "season": 2018,
+   "baseline": 0.2489289882962141,
+   "+ playoff/div x3": 0.24889772346617026,
+   "delta": -3.1264830043842284e-05
+  },
+  {
+   "season": 2019,
+   "baseline": 0.24764792083431098,
+   "+ playoff/div x3": 0.2477136457095254,
+   "delta": 6.572487521441794e-05
+  },
+  {
+   "season": 2020,
+   "baseline": 0.24935244680429203,
+   "+ playoff/div x3": 0.2494726572996311,
+   "delta": 0.00012021049533908479
+  },
+  {
+   "season": 2021,
+   "baseline": 0.2456220657701208,
+   "+ playoff/div x3": 0.24604782251099389,
+   "delta": 0.00042575674087308446
+  },
+  {
+   "season": 2022,
+   "baseline": 0.24914600245144067,
+   "+ playoff/div x3": 0.2489740951025529,
+   "delta": -0.0001719073488877787
+  },
+  {
+   "season": 2023,
+   "baseline": 0.25131243440303347,
+   "+ playoff/div x3": 0.25137390298865664,
+   "delta": 6.146858562317004e-05
+  },
+  {
+   "season": 2024,
+   "baseline": 0.24848442445888808,
+   "+ playoff/div x3": 0.24792695027842346,
+   "delta": -0.0005574741804646177
+  },
+  {
+   "season": 2025,
+   "baseline": 0.25041759758583976,
+   "+ playoff/div x3": 0.25038743646501405,
+   "delta": -3.016112082571132e-05
+  },
+  {
+   "season": 2026,
+   "baseline": 0.25018924877056287,
+   "+ playoff/div x3": 0.2502974786543674,
+   "delta": 0.00010822988380454479
+  }
+ ],
+ "dev_mean_delta": 5.442504315875735e-05,
+ "dev_t": 0.5419169426762714,
+ "dev_seasons_improved": 3,
+ "adopt": false,
+ "playoff_odds_calibration": [
+  {
+   "week": 1,
+   "brier": 0.2263,
+   "n": 446
+  },
+  {
+   "week": 2,
+   "brier": 0.207,
+   "n": 448
+  },
+  {
+   "week": 3,
+   "brier": 0.2011,
+   "n": 448
+  },
+  {
+   "week": 4,
+   "brier": 0.1913,
+   "n": 428
+  },
+  {
+   "week": 5,
+   "brier": 0.1742,
+   "n": 406
+  },
+  {
+   "week": 6,
+   "brier": 0.16,
+   "n": 404
+  },
+  {
+   "week": 7,
+   "brier": 0.1456,
+   "n": 398
+  },
+  {
+   "week": 8,
+   "brier": 0.1314,
+   "n": 400
+  },
+  {
+   "week": 9,
+   "brier": 0.1403,
+   "n": 380
+  },
+  {
+   "week": 10,
+   "brier": 0.1392,
+   "n": 388
+  },
+  {
+   "week": 11,
+   "brier": 0.1272,
+   "n": 396
+  },
+  {
+   "week": 12,
+   "brier": 0.1191,
+   "n": 424
+  },
+  {
+   "week": 13,
+   "brier": 0.1015,
+   "n": 432
+  },
+  {
+   "week": 14,
+   "brier": 0.0965,
+   "n": 426
+  },
+  {
+   "week": 15,
+   "brier": 0.0786,
+   "n": 448
+  },
+  {
+   "week": 16,
+   "brier": 0.0596,
+   "n": 448
+  },
+  {
+   "week": 17,
+   "brier": 0.0443,
+   "n": 446
+  },
+  {
+   "week": 18,
+   "brier": 0.0424,
+   "n": 160
+  }
+ ],
+ "note": "Negative delta = the new features lowered (improved) Brier. Adoption rule set in advance: mean improvement, >=6 of 9 development seasons improved and t < -2. Playoff odds calibration: Brier of the as-of-lock playoff probability against actual qualification, by week.",
+ "study": "playoff_div_features",
+ "created_utc": "2026-12-17T18:52:57.477462+00:00"
+}

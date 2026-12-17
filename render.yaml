@@ -1,0 +1,21 @@
+# Render Blueprint for GRIDIRON OS (https://render.com/docs/blueprint-spec).
+# One Docker web service with a persistent disk. Refresh / backtest jobs run in-process as child
+# processes, so the instance needs ~2 GB RAM (the "standard" plan); "starter" (512 MB) can serve pages
+# and run custom backtests but a full weekly refresh may be killed for memory.
+services:
+  - type: web
+    name: gridiron-os
+    runtime: docker
+    plan: standard
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NFL_PICKEM_ROOT
+        value: /var/gridiron
+      - key: GRIDIRON_PASSWORD
+        sync: false          # you are prompted for it when the blueprint is created
+    disk:
+      name: gridiron-data
+      mountPath: /var/gridiron
+      sizeGB: 5

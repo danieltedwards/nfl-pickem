@@ -147,3 +147,13 @@ def test_select_picks_lock_reject_force():
     assert ra.pick_side == "away" and abs(ra.edge + 0.2) < 1e-12 and bool(ra.forced)
     assert len(select_picks(b, SelectionSpec(n=None))) == 7
     assert list(select_picks(b, SelectionSpec(n=None, min_edge=0.11)).game_id) == ["a", "b", "g"]
+
+
+def test_vectorised_selection_matches_loop():
+    from nfl_pickem.v2 import registry as R
+    from nfl_pickem.v2.selection import _select_all_weeks_loop, select_all_weeks
+    for mid in ("v2:09_market_adjusted_margin", "v2:10_ensemble", "v1:champion"):
+        t = R.load(mid)
+        for n, me in [(5, None), (1, None), (None, None), (3, 0.05)]:
+            a, b = select_all_weeks(t, n, me), _select_all_weeks_loop(t, n, me)
+            assert a[list(b.columns)].equals(b)

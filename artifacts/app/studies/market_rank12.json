@@ -1,0 +1,187 @@
+{
+ "claim": "Market-adjusted engine, ranks 1-2, 2016-2026 Weeks 1-14",
+ "sections": [
+  {
+   "test": "development period",
+   "W": 144,
+   "L": 100,
+   "P": 8,
+   "n": 252,
+   "pct": 0.5901639344262295,
+   "p_one_sided": 0.002898526132260918,
+   "record": "144-100-8"
+  },
+  {
+   "test": "validation period",
+   "W": 34,
+   "L": 22,
+   "P": 0,
+   "n": 56,
+   "pct": 0.6071428571428571,
+   "p_one_sided": 0.07044771179924035,
+   "record": "34-22-0"
+  },
+  {
+   "test": "untouched seasons 2014-2015 (same engine, hyper-parameter chosen most often)",
+   "W": 29,
+   "L": 26,
+   "P": 1,
+   "n": 56,
+   "pct": 0.5272727272727272,
+   "p_one_sided": 0.39385309483502157,
+   "record": "29-26-1"
+  },
+  {
+   "test": "alternative regularisation alpha=3000 (not selected), 2016-2026",
+   "W": 163,
+   "L": 139,
+   "P": 6,
+   "n": 308,
+   "pct": 0.5397350993377483,
+   "p_one_sided": 0.09278890880118337,
+   "record": "163-139-6"
+  },
+  {
+   "test": "early-week line snapshot 2016-2020 (different line, same engine family)",
+   "W": 77,
+   "L": 60,
+   "P": 3,
+   "n": 140,
+   "pct": 0.5620437956204379,
+   "p_one_sided": 0.08570445163012232,
+   "record": "77-60-3"
+  }
+ ],
+ "reproduced": {
+  "W": 178,
+  "L": 122,
+  "P": 8,
+  "n": 308,
+  "pct": 0.5933333333333334,
+  "p_one_sided": 0.0007274396274784656,
+  "record": "178-122-8"
+ },
+ "by_season": [
+  {
+   "season": 2016,
+   "W": 18,
+   "L": 8,
+   "P": 2,
+   "n": 28,
+   "pct": 0.6923076923076923,
+   "p_one_sided": 0.03775934875011444,
+   "record": "18-8-2"
+  },
+  {
+   "season": 2017,
+   "W": 12,
+   "L": 16,
+   "P": 0,
+   "n": 28,
+   "pct": 0.42857142857142855,
+   "p_one_sided": 0.8275357745587826,
+   "record": "12-16-0"
+  },
+  {
+   "season": 2018,
+   "W": 18,
+   "L": 7,
+   "P": 3,
+   "n": 28,
+   "pct": 0.72,
+   "p_one_sided": 0.021642625331878662,
+   "record": "18-7-3"
+  },
+  {
+   "season": 2019,
+   "W": 20,
+   "L": 8,
+   "P": 0,
+   "n": 28,
+   "pct": 0.7142857142857143,
+   "p_one_sided": 0.017849069088697433,
+   "record": "20-8-0"
+  },
+  {
+   "season": 2020,
+   "W": 14,
+   "L": 14,
+   "P": 0,
+   "n": 28,
+   "pct": 0.5,
+   "p_one_sided": 0.5747229903936386,
+   "record": "14-14-0"
+  },
+  {
+   "season": 2021,
+   "W": 18,
+   "L": 9,
+   "P": 1,
+   "n": 28,
+   "pct": 0.6666666666666666,
+   "p_one_sided": 0.06103906035423279,
+   "record": "18-9-1"
+  },
+  {
+   "season": 2022,
+   "W": 16,
+   "L": 11,
+   "P": 1,
+   "n": 28,
+   "pct": 0.5925925925925926,
+   "p_one_sided": 0.22103416919708252,
+   "record": "16-11-1"
+  },
+  {
+   "season": 2023,
+   "W": 12,
+   "L": 16,
+   "P": 0,
+   "n": 28,
+   "pct": 0.42857142857142855,
+   "p_one_sided": 0.8275357745587826,
+   "record": "12-16-0"
+  },
+  {
+   "season": 2024,
+   "W": 16,
+   "L": 11,
+   "P": 1,
+   "n": 28,
+   "pct": 0.5925925925925926,
+   "p_one_sided": 0.22103416919708252,
+   "record": "16-11-1"
+  },
+  {
+   "season": 2025,
+   "W": 16,
+   "L": 12,
+   "P": 0,
+   "n": 28,
+   "pct": 0.5714285714285714,
+   "p_one_sided": 0.28579409420490265,
+   "record": "16-12-0"
+  },
+  {
+   "season": 2026,
+   "W": 18,
+   "L": 10,
+   "P": 0,
+   "n": 28,
+   "pct": 0.6428571428571429,
+   "p_one_sided": 0.09246667101979256,
+   "record": "18-10-0"
+  }
+ ],
+ "seasons_above_50": 8,
+ "multiple_comparisons": {
+  "searched_cells": 110,
+  "observed_z": 3.2331615074619062,
+  "best_z_any_cell": 3.2331615074619062,
+  "p_value_corrected": 0.0685,
+  "note": "Null = every pick a fair coin, independent across cells (conservative: the cells overlap, so the true correction is somewhat smaller). Corrected p = chance that the best of all searched engine x rank-window cells reaches the observed z by luck."
+ },
+ "verdict": "Reproduced: 178-122-8 (59.3%). Untouched 2014-2015: 29-26-1 (52.7%). Validation 2025-26: 34-22-0 (60.7%). Corrected for searching 110 engine x rank cells, p = 0.069. Does NOT clearly survive: treat the 178-122-8 as partly a selection effect until the prospective record confirms it.",
+ "study": "market_rank12",
+ "created_utc": "2026-12-17T19:04:22.228618+00:00"
+}

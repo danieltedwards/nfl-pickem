@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% from "_macros.html" import model_select, week_select %}
+{% block title %}Parlay Builder{% endblock %}{% block h1 %}Parlay Builder · {{ season }} W{{ week }}{% endblock %}
+{% block body %}
+<div class="alert">Parlays multiply the model's edges and its errors. Probabilities assume the legs are independent (one side per game); the push rule is set in Settings ({{ settings.parlay_push_rule }}).</div>
+<form method="get" id="pf"><div class="card"><div style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">{{ model_select(models, model) }}{{ week_select(weeks, season, week) }}
+<label>Offered odds (American)<input name="odds" value="{{ odds }}" placeholder="+260"></label><input type="hidden" name="legs" id="legs" value="{{ legs }}"><button>Price parlay</button></div></div>
+<div class="grid g2" style="margin-top:14px"><div class="card tw"><h2>Choose legs (one side per game)</h2><table><tr><th>Matchup</th><th>Home side</th><th>Away side</th><th>Model</th></tr>
+{% set chosen = legs.split(',') %}
+{% for r in board %}<tr{% if r.started %} style="opacity:.5"{% endif %}><td>{{ r.away_team }} @ {{ r.home_team }}</td>
+<td><label style="flex-direction:row;gap:6px"><input type="radio" name="g_{{ r.game_id }}" value="{{ r.game_id }}:home" {{ 'checked' if (r.game_id ~ ':home') in chosen }}>{{ r.home_team }} {{ r.home_spread_used|spread }} · {{ r.p_home|pct(0) }}</label></td>
+<td><label style="flex-direction:row;gap:6px"><input type="radio" name="g_{{ r.game_id }}" value="{{ r.game_id }}:away" {{ 'checked' if (r.game_id ~ ':away') in chosen }}>{{ r.away_team }} {{ (-r.home_spread_used)|spread }} · {{ r.p_away|pct(0) }}</label></td>
+<td class="mut">{{ r.pick_team }}</td></tr>{% endfor %}</table><p><button class="sec" onclick="document.querySelectorAll('#pf input[type=radio]').forEach(x=>x.checked=false);return false;">Clear</button></p></div>
+<div class="card"><h2>Parlay</h2>{% if res %}
+<table><tr><th>Leg</th><th class="num">P(win)</th><th class="num">P(push)</th><th class="num">P(cover | no push)</th><th></th></tr>{% for l in sel %}<tr><td><b>{{ l.team }} {{ l.spread|spread }}</b></td><td class="num">{{ l.p_win|pct }}</td><td class="num">{{ l.p_push|pct }}</td><td class="num">{{ l.p_cond|pct }}</td><td>{% if not l.agrees %}<span class="pill L">against model</span>{% endif %}</td></tr>{% endfor %}</table>
+<div class="grid g3" style="margin-top:10px"><div><div class="kpi">{{ res.p_hit|pct }}</div><div class="mut">P(parlay pays)</div></div><div><div class="kpi">{{ "%.2f"|format(res.fair_decimal_odds) }}</div><div class="mut">fair decimal odds</div></div><div><div class="kpi">{{ res.fair_american_odds|signed(0) }}</div><div class="mut">fair American odds</div></div></div>
+{% if ev %}{% if ev.error %}<p class="bad">{{ ev.error }}</p>{% else %}<div class="note" style="margin-top:10px">At {{ ev.offered_american|signed(0) }} the break-even probability is {{ ev.breakeven_p|pct }}; the model's is {{ res.p_hit|pct }} → expected value <b class="{{ 'good' if ev.ev_per_unit > 0 else 'bad' }}">{{ ev.ev_per_unit|signed(3) }}</b> units per unit staked (model's view only).</div>{% endif %}{% endif %}
+<div class="prov">P(all legs push) = {{ res.p_all_push_refund|pct }} (stake returned under the 'reduce' rule).</div>
+{% else %}<p class="mut">Pick at least one leg and press "Price parlay".</p>{% endif %}
+<h3>History: parlaying this model's top {{ hist_legs }} each week</h3>
+<table><tr><th>Period</th><th class="num">Weeks</th><th class="num">Hit</th><th class="num">Hit rate</th><th class="num">Model predicted</th><th class="num">Coin flips</th></tr>
+{% for k, h in hist.items() %}<tr><td>{{ k }}</td><td class="num">{{ h.weeks }}</td><td class="num">{{ h.hits }}</td><td class="num">{{ h.hit_rate|pct }}</td><td class="num">{{ h.mean_predicted|pct }}</td><td class="num">{{ h.coin_flip_rate|pct }}</td></tr>{% endfor %}</table>
+<form method="get" class="inline" style="margin-top:6px"><input type="hidden" name="model" value="{{ model }}"><input type="hidden" name="season" value="{{ season }}"><input type="hidden" name="week" value="{{ week }}"><label>Legs<input type="number" name="hist_legs" min="2" max="8" value="{{ hist_legs }}"></label><button class="sec">Recompute history</button></form>
+</div></div></form>
+<script>document.getElementById('pf').addEventListener('submit',()=>{const v=[...document.querySelectorAll('#pf input[type=radio]:checked')].map(x=>x.value);document.getElementById('legs').value=v.join(',');document.querySelectorAll('#pf input[type=radio]').forEach(x=>x.disabled=true);});</script>
+{% endblock %}

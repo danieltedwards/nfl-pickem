@@ -1,0 +1,55 @@
+{% extends "base.html" %}{% from "_macros.html" import model_select %}
+{% block title %}Matchup{% endblock %}{% block h1 %}Matchup Analyzer · {{ g.away }} @ {{ g.home }}{% endblock %}
+{% block body %}
+<div class="card"><form class="inline" method="get"><label>Game<select name="game_id">{% for w in week_games %}<option value="{{ w.game_id }}" {{ 'selected' if w.game_id == game_id }}>{{ w.away_team }} @ {{ w.home_team }}</option>{% endfor %}</select></label>
+{{ model_select(models, model) }}<label>Try a home spread<input class="sp" name="line" value="{{ '' if g.contest_line_home is none else g.contest_line_home }}" placeholder="{{ g.market_line_home|spread }}"></label><button>Analyze</button></form></div>
+<div class="grid g4" style="margin-top:14px">
+<div class="card"><h2>Game</h2><div class="kpi" style="font-size:18px">{{ g.away }} @ {{ g.home }}</div><div class="mut">{{ g.kickoff }} · {{ g.stadium }} · {{ g.roof }}{% if g.surface %} · {{ g.surface }}{% endif %}{% if g.div_game %} · divisional{% endif %}</div>{% if g.result %}<div style="margin-top:6px">Final: <b>{{ g.result }}</b></div>{% endif %}</div>
+<div class="card"><h2>Lines</h2><div class="kpi" style="font-size:18px">{{ g.home }} {{ g.market_line_home|spread }}</div><div class="mut">market (nflverse consensus) · total {{ g.total }}{% if g.contest_line_home is not none %}<br>contest/what-if line: <b>{{ g.home }} {{ g.contest_line_home|spread }}</b>{% endif %}</div></div>
+{% if g.sel %}<div class="card"><h2>{{ g.sel.name }}</h2><div class="kpi" style="font-size:18px">{{ g.sel.side }} · {{ g.sel.edge|pct }} edge</div><div class="mut">projected home spread {{ g.sel.proj_home_spread|signed }} (SD {{ "%.1f"|format(g.sel.sd) }})</div></div>{% endif %}
+<div class="card"><h2>Playoff context</h2>{% if g.playoff %}<div><b>{{ g.home }}</b> {{ g.playoff.home_p_playoff|pct(0) }} ({{ g.playoff.home_status }}) · leverage {{ g.playoff.home_leverage|pct(0) }}</div><div><b>{{ g.away }}</b> {{ g.playoff.away_p_playoff|pct(0) }} ({{ g.playoff.away_status }}) · leverage {{ g.playoff.away_leverage|pct(0) }}</div>
+<div class="prov">Monte Carlo (2,000 sims) of the remaining season with Elo as of the lock; leverage = P(playoffs | win) − P(playoffs | loss). Tie-breakers approximated.{% if g.playoff.x3_div_rematch %} Divisional rematch: first meeting {{ g.home }} {{ g.playoff.x3_div_first_margin|signed(0) }}.{% endif %}</div>{% else %}<span class="mut">not computed</span>{% endif %}</div>
+</div>
+{% if g.explainer %}{% set e = g.explainer %}<div class="card" style="margin-top:14px"><h2>Push, conditional and unconditional probabilities</h2>
+<div class="grid g3"><div><div class="kpi">{{ e.p_home|pct }}</div><div class="mut">P({{ g.home }} covers) · unconditional</div></div>
+<div><div class="kpi">{{ e.p_push|pct }}</div><div class="mut">P(push) at {{ g.home }} {{ e.line_home|spread }}{% if not e.integer %} · half-point line, push impossible{% endif %}</div></div>
+<div><div class="kpi">{{ e.p_away|pct }}</div><div class="mut">P({{ g.away }} covers) · unconditional</div></div></div>
+<div class="note" style="margin-top:10px">Unconditional probabilities add to 100% with the push. The <b>conditional</b> probability that {{ g.home }} covers <i>given the game does not push</i> is {{ e.p_home|pct }} / (1 − {{ e.p_push|pct }}) = <b>{{ e.p_home_cond|pct }}</b>.
+Pick'em contests usually score a push as neither a win nor a loss, so the unconditional P(win) is the chance the pick scores a point; the conditional one is the right number for comparing sides.
+The push probability is the model's probability that the final margin lands exactly on the line: P(−0.5 &lt; margin − line &lt; 0.5) under N(projected margin, SD).</div></div>{% endif %}
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><h2>Line sensitivity (exact re-pricing)</h2>{{ sweep|safe }}<div class="prov"><span style="color:#4ade80">■</span> P(home covers) <span style="color:#60a5fa">■</span> P(away covers) <span style="color:#f59e0b">■</span> P(push) · x-axis: home spread · dashed: market line</div></div>
+<div class="card tw"><h2>Every model on this game</h2><table><tr><th>Model</th><th class="num">Proj. home</th><th class="num">SD</th><th class="num">P(home)</th><th class="num">P(push)</th><th class="num">P(away)</th><th>Side</th></tr>
+{% for m in g.models %}<tr{% if m.id == model %} style="background:#0f1a2b"{% endif %}><td>{{ m.name }}</td><td class="num">{{ m.proj_home_spread|signed }}</td><td class="num">{{ "%.1f"|format(m.sd) }}</td><td class="num">{{ m.p_home|pct }}</td><td class="num">{{ m.p_push|pct }}</td><td class="num">{{ m.p_away|pct }}</td><td>{{ m.side }}</td></tr>{% endfor %}</table></div>
+</div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card tw"><h2>Quarterbacks · verification</h2><table><tr><th>Team</th><th>Engine expects</th><th>Depth chart</th><th>Schedule</th><th>Last starter</th><th>Report</th><th></th></tr>
+{% for q in g.qb %}<tr><td>{{ q.team }}</td><td><b>{{ q.expected_qb }}</b> <span class="mut">({{ q.expected_src }})</span></td><td>{{ q.depth_chart_qb or '—' }}</td><td>{{ q.schedule_qb or '—' }}</td><td>{{ q.last_starter or '—' }}</td><td>{{ q.injury_status or q.practice_status or '—' }}</td>
+<td>{% if q.verified %}<span class="pill W">verified</span>{% else %}<span class="pill L" title="{{ q.flags|join('; ') }}">check</span>{% endif %}</td></tr>
+{% for f in q.flags %}<tr><td></td><td colspan=6 class="warn">{{ f }}</td></tr>{% endfor %}{% endfor %}</table></div>
+<div class="card"><h2>Weather</h2>{% if g.weather and g.weather.status == 'ok' %}<div class="kpi" style="font-size:20px">{{ "%.0f"|format(g.weather.temp_f) }}°F · wind {{ "%.0f"|format(g.weather.wind_mph) }} mph</div>
+<div class="mut">gusts {{ "%.0f"|format(g.weather.gust_mph) }} mph · precip {{ g.weather.precip_prob|int if g.weather.precip_prob is not none else '?' }}% · feels {{ "%.0f"|format(g.weather.feels_like_f) }}°F{% if g.weather.retractable %} · retractable roof (may close){% endif %}</div>
+<div class="prov">{{ g.weather.source }} · forecast hour {{ g.weather.forecast_hour_utc }} · fetched {{ g.weather_fetched }}</div>
+{% elif g.weather %}<span class="mut">{{ g.weather.status }} {{ g.weather.note or g.weather.error or '' }}</span>{% else %}<span class="mut">No forecast fetched for this week. Data Center → fetch weather.</span>{% endif %}
+<div class="note" style="margin-top:8px">Engines use venue climatology ({{ '%.0f'|format(g.clim_temp) if g.clim_temp == g.clim_temp and g.clim_temp is not none else 'n/a (dome)' }}°F) because no archive of historical forecasts exists to train on. Use the scenario below to see what a forecast temperature would change.</div></div>
+</div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card tw"><h2>{{ g.home }} injury report</h2><table><tr><th>Player</th><th>Pos</th><th>Status</th><th>Practice</th><th class="num">Weight</th></tr>{% for p in g.inj_home %}<tr><td>{{ p.player }}</td><td>{{ p.position }}</td><td>{{ p.status or '—' }}</td><td class="mut">{{ p.practice }}</td><td class="num">{{ '%.2f'|format(p.impact) if p.impact is not none else 'QB' }}</td></tr>{% else %}<tr><td class="mut" colspan=5>No report entries.</td></tr>{% endfor %}</table></div>
+<div class="card tw"><h2>{{ g.away }} injury report</h2><table><tr><th>Player</th><th>Pos</th><th>Status</th><th>Practice</th><th class="num">Weight</th></tr>{% for p in g.inj_away %}<tr><td>{{ p.player }}</td><td>{{ p.position }}</td><td>{{ p.status or '—' }}</td><td class="mut">{{ p.practice }}</td><td class="num">{{ '%.2f'|format(p.impact) if p.impact is not none else 'QB' }}</td></tr>{% else %}<tr><td class="mut" colspan=5>No report entries.</td></tr>{% endfor %}</table></div>
+</div>
+<div class="card" style="margin-top:14px"><h2>Scenario sensitivity · re-fit and re-predict</h2>
+<form method="post" action="/matchup/sensitivity" class="inline"><input type="hidden" name="game_id" value="{{ game_id }}">
+<label>{{ g.home }} QB<select name="qb_home"><option value="">(as expected)</option>{% for o in g.qb_opts.home %}<option value="{{ o.qb_id }}">{{ o.name }} · {{ o.dropbacks }} db</option>{% endfor %}</select></label>
+<label>{{ g.away }} QB<select name="qb_away"><option value="">(as expected)</option>{% for o in g.qb_opts.away %}<option value="{{ o.qb_id }}">{{ o.name }} · {{ o.dropbacks }} db</option>{% endfor %}</select></label>
+<label>Temperature °F<input type="number" name="temp_f" step="1" placeholder="{{ '%.0f'|format(g.weather.temp_f) if g.weather and g.weather.status=='ok' else '' }}"></label>
+<label>Player out: side<select name="inj_side"><option value="">—</option><option value="home">{{ g.home }}</option><option value="away">{{ g.away }}</option></select></label>
+<label>position<select name="inj_pos">{% for p in ['T','G','C','WR','TE','RB','DE','DT','LB','CB','S','K'] %}<option>{{ p }}</option>{% endfor %}</select></label>
+<label>status<select name="inj_status"><option>Out</option><option>Doubtful</option><option>Questionable</option></select></label>
+<button>Run scenario</button></form>
+<div class="prov">Rebuilds this game's features with the production feature code under the scenario, re-fits all nine engines on data available at the lock, and re-predicts (≈10 s). The line itself is changed above without any re-fit.</div>
+{% for j in sens_jobs %}<div style="margin-top:6px"><a href="/lab/job/{{ j.id }}">Scenario {{ j.id }}</a> · {{ j.status }} · {{ j.created_utc }}</div>{% endfor %}
+</div>
+<div class="card tw" style="margin-top:14px"><h2>Key features (as of the lock) · percentile vs 2016-2025</h2><table><tr><th>Feature</th><th>Group</th><th class="num">Value</th><th class="num">Percentile</th><th>Used by fitted engines</th></tr>
+{% for f in g.features %}<tr><td>{{ f.label }}</td><td class="mut">{{ f.group }}</td><td class="num">{{ '%.3f'|format(f.value) if f.value is not none else '—' }}</td><td class="num">{{ f.pctile|pct(0) if f.pctile is not none else '—' }}</td><td>{{ 'yes' if f.in_engines else 'removed by ablation' }}</td></tr>{% endfor %}</table>
+<div class="prov">Signs: positive favours the home team except injury burden (away − home: positive = away more injured).</div></div>
+{% endblock %}

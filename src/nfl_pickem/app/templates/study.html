@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}{% block h1 %}{{ title }}{% endblock %}
+{% block body %}
+{% if not s %}<div class="card"><p class="mut">This study has not been run yet.</p><form method="post" action="/lab/run"><input type="hidden" name="study" value="{{ name }}"><button>Run now</button></form></div>
+{% else %}<div class="card"><div class="mut">Computed {{ s.created_utc }} from stored out-of-sample predictions. <form method="post" action="/lab/run" style="display:inline"><input type="hidden" name="study" value="{{ name }}"><button class="sec">Re-run</button></form></div>
+{% if view.headline %}<div class="note" style="margin-top:8px">{{ view.headline }}</div>{% endif %}</div>
+{% for t in view.tables %}<div class="card tw" style="margin-top:14px"><h2>{{ t.title }}</h2><table><tr>{% for h in t.headers %}<th>{{ h }}</th>{% endfor %}</tr>
+{% for r in t.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</table>{% if t.foot %}<div class="prov">{{ t.foot }}</div>{% endif %}</div>{% endfor %}{% endif %}
+{% endblock %}

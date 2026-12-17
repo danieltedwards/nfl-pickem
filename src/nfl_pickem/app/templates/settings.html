@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Settings{% endblock %}{% block h1 %}Settings{% endblock %}
+{% block body %}
+{% if msg %}<div class="note">{{ msg }}</div>{% endif %}
+<form method="post" class="card" style="margin-top:10px;max-width:720px"><div class="grid g2">
+<label>Active engine<select name="active_model">{% for m in models %}<option value="{{ m.id }}" {{ 'selected' if m.id == settings.active_model }}>[{{ m.family }}] {{ m.name }}</option>{% endfor %}</select></label>
+<label>Default picks per week<input type="number" min="1" max="16" name="default_picks" value="{{ settings.default_picks }}"></label>
+<label>Contest name<input name="contest_name" value="{{ settings.contest_name }}"></label>
+<label>Contest weeks (records)<select name="contest_weeks"><option value="1:14" {{ 'selected' if settings.contest_weeks=='1:14' }}>Weeks 1-14</option><option value="1:18" {{ 'selected' if settings.contest_weeks=='1:18' }}>Weeks 1-18</option></select></label>
+<label>Display time zone<input name="display_tz" value="{{ settings.display_tz }}"></label>
+<label>Parlay push rule<select name="parlay_push_rule"><option value="reduce" {{ 'selected' if settings.parlay_push_rule=='reduce' }}>push removes the leg</option><option value="loss" {{ 'selected' if settings.parlay_push_rule=='loss' }}>push loses the parlay</option></select></label>
+</div><p><button>Save settings</button></p></form>
+<div class="card" style="margin-top:14px;max-width:720px"><h2>About</h2><p class="mut">GRIDIRON OS runs the nfl-pickem engines (V1 frozen, V2 ten engines, custom configurations). State (settings, saved boards, contest lines, jobs) is stored in SQLite at <code>$GRIDIRON_HOME</code>. Nothing on these pages is entered by hand except your contest lines, selections and settings.</p></div>
+{% endblock %}

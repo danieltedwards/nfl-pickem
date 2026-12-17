@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Job {{ j.id }}{% endblock %}{% block h1 %}Job {{ j.id }} · {{ kinds.get(j.kind, j.kind) }}{% endblock %}
+{% block body %}
+<div class="card" data-job="{{ j.id }}" {% if j.status in ('queued','running','cancel_requested') %}data-reload="1"{% endif %}>
+<div class="bar"><i style="width:{{ (100*j.progress)|int }}%"></i></div><p class="st">{{ j.status }}{% if j.message %} — {{ j.message }}{% endif %}</p>
+<div class="mut">created {{ j.created_utc }} · started {{ j.started_utc or '—' }} · finished {{ j.finished_utc or '—' }}</div>
+{% if j.status in ('queued','running') %}<form method="post" action="/jobs/{{ j.id }}/cancel"><button class="danger">Cancel</button></form>{% endif %}
+<details style="margin-top:8px"><summary>Parameters</summary><pre>{{ j.params|j }}</pre></details>
+{% if j.error %}<pre class="bad">{{ j.error }}</pre>{% endif %}</div>
+{% if j.result %}{% set r = j.result %}
+{% if j.kind == 'custom_backtest' %}<div class="card tw" style="margin-top:14px"><h2>Result · {{ r.model_id }}</h2>
+<table><tr><th>Season</th><th class="num">Games</th><th class="num">Brier</th><th class="num">Accuracy (all)</th><th class="num">Top-5 W-L-P</th><th class="num">Perfect weeks</th><th class="num">MAE proj.</th><th class="num">MAE market</th></tr>
+{% for s in r.season_metrics %}<tr><td>{{ s.season }}</td><td class="num">{{ s.games }}</td><td class="num {{ 'good' if s.brier < 0.25 else '' }}">{{ "%.5f"|format(s.brier) }}</td><td class="num">{{ s.acc_all|pct }}</td><td class="num">{{ s.top5_W }}-{{ s.top5_L }}-{{ s.top5_P }}</td><td class="num">{{ s.perfect }}</td><td class="num">{{ "%.2f"|format(s.mae_proj_spread) }}</td><td class="num">{{ "%.2f"|format(s.mae_market) }}</td></tr>{% endfor %}</table>
+<p><form method="post" action="/settings/active" class="inline"><input type="hidden" name="model" value="{{ r.model_id }}"><button>Make this the active engine</button> <a class="btn sec" href="/tracker?model={{ r.model_id }}">Performance</a> <a class="btn sec" href="/board?model={{ r.model_id }}">Board</a></form></p>
+<div class="prov">Top-5 records use Weeks 1-14. Development = 2016-2024; 2025-2026 are validation. Choose configurations on development seasons, not on validation.</div></div>
+{% elif j.kind == 'study' %}<div class="card" style="margin-top:14px"><a class="btn" href="/lab/study/{{ j.params.study }}">Open study results</a></div>
+{% elif j.kind == 'sensitivity' %}<div class="card tw" style="margin-top:14px"><h2>Scenario · {{ r.game_id }} at home line {{ (-r.line)|spread }}</h2>
+<div class="mut">Scenario: {% for it in r['items'] %}{{ it|j }} {% endfor %}</div>
+<table><tr><th>Engine</th><th class="num">Stored P(home)</th><th class="num">Re-fit baseline</th><th class="num">Scenario</th><th class="num">Δ</th><th class="num">Baseline μ</th><th class="num">Scenario μ</th></tr>
+{% for x in r.rows %}<tr><td>{{ x.engine }}</td><td class="num">{{ x.stored_p_home|pct }}</td><td class="num">{{ x.base_p_home|pct }}</td><td class="num">{{ x.scen_p_home|pct }}</td><td class="num">{{ (x.scen_p_home - x.base_p_home)|pct(2) }}</td><td class="num">{{ x.base_mu|signed(2) }}</td><td class="num">{{ x.scen_mu|signed(2) }}</td></tr>{% endfor %}</table>
+<h3>Features changed by the scenario</h3><table>{% for k, v in r.diagnostics.changed_features.items() %}<tr><td>{{ k }}</td><td class="num">{{ '%.4f'|format(v[0]) if v[0] is not none else '—' }}</td><td class="num">→ {{ '%.4f'|format(v[1]) if v[1] is not none else '—' }}</td></tr>{% else %}<tr><td class="mut">none</td></tr>{% endfor %}</table>
+<div class="prov">{{ r.note }} {% if r.diagnostics.rebuild_vs_stored_max_abs_diff is defined %}Feature rebuild check: max |rebuilt − stored| = {{ r.diagnostics.rebuild_vs_stored_max_abs_diff }}.{% endif %}</div></div>
+{% else %}<div class="card" style="margin-top:14px"><h2>Result</h2><pre>{{ r|j }}</pre></div>{% endif %}{% endif %}
+{% endblock %}

@@ -1,0 +1,11 @@
+{% macro recfmt(r) -%}<b>{{ r.record }}</b> <span class="mut">({{ r.pct|pct }})</span>{%- endmacro %}
+{% macro res(x) -%}{% if x %}<span class="pill {{ x }}">{{ x }}</span>{% else %}<span class="mut">pending</span>{% endif %}{%- endmacro %}
+{% macro model_select(models, current, name="model") -%}<label>Model<select name="{{ name }}">
+{% for m in models %}<option value="{{ m.id }}" {{ 'selected' if m.id == current }}>[{{ m.family }}] {{ m.name }}</option>{% endfor %}</select></label>{%- endmacro %}
+{% macro week_select(weeks, season, week) -%}<label>Week<select name="sw" onchange="const [s,w]=this.value.split('-');this.form.season.value=s;this.form.week.value=w;">
+{% for s, w in weeks|reverse %}<option value="{{ s }}-{{ w }}" {{ 'selected' if s == season and w == week }}>{{ s }} W{{ w }}</option>{% endfor %}</select></label>
+<input type="hidden" name="season" value="{{ season }}"><input type="hidden" name="week" value="{{ week }}">{%- endmacro %}
+{% macro job_row(j) -%}<tr><td><a href="/lab/job/{{ j.id }}">{{ j.id }}</a></td><td>{{ j.kind }}</td>
+<td>{% if j.kind == 'study' %}{{ j.params.study }}{% elif j.kind == 'custom_backtest' %}{{ j.params.config.name }}{% else %}{{ j.params.get('season','') }} {{ ('W' ~ j.params.week) if j.params.get('week') else '' }}{% endif %}</td>
+<td>{% if j.status in ('running','queued','cancel_requested') %}<div data-job="{{ j.id }}"><div class="bar" style="width:120px"><i style="width:{{ (100*j.progress)|int }}%"></i></div><span class="st mut">{{ j.status }}</span></div>{% else %}<span class="pill {{ 'W' if j.status=='done' else 'L' }}">{{ j.status }}</span>{% endif %}</td>
+<td class="mut">{{ j.created_utc }}</td></tr>{%- endmacro %}

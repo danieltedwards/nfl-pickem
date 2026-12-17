@@ -242,6 +242,9 @@ def build_week(P: dict, games: pd.DataFrame, season: int, week: int, lock: pd.Ti
             qid = S.last_qb.get(team) if team in S.index else None
             if team in dc:
                 qid, src = dc[team][0], "depth_chart"
+            sc_qb = (extras.get("scenario") or {}).get("qb", {})
+            if team in sc_qb:  # sensitivity scenario: user-specified starting QB
+                qid, src = sc_qb[team], "scenario"
             exp_qb[(g.game_id, side)] = (qid, src)
     qb_ids = {v[0] for v in exp_qb.values() if isinstance(v[0], str)}
     reg_qb = {t: _regular_qb(H, qb_games, t) for t in set(wk.home_team) | set(wk.away_team)}
@@ -332,6 +335,7 @@ def build_week(P: dict, games: pd.DataFrame, season: int, week: int, lock: pd.Ti
         f["x_qb_after_res_cr"] = qb_after(hq) - qb_after(aq)
         # Climate / expected conditions (climatology from prior seasons only)
         clim = clim_sm.get((g.stadium_id, g.month), clim_s.get(g.stadium_id, np.nan))
+        clim = (extras.get("scenario") or {}).get("temp", {}).get(g.game_id, clim)  # sensitivity: forecast temperature
         f["venue_clim_temp"] = clim if g.roof_kind == "outdoor" else np.nan
         cold_game = (g.roof_kind == "outdoor") and (not pd.isna(clim)) and clim <= 40
         f["exp_cold"] = float(cold_game)
@@ -428,7 +432,8 @@ def _home_stadiums(games: pd.DataFrame) -> dict:
 
 def build_all(games: pd.DataFrame, team_stats: pd.DataFrame, qb_stats: pd.DataFrame, seasons: list[int],
               weeks: tuple[int, int] = (1, 18), save: bool = True, only: tuple[int, int] | None = None,
-              lock_override: pd.Timestamp | None = None) -> pd.DataFrame:
+              lock_override: pd.Timestamp | None = None, scenario: dict | None = None) -> pd.DataFrame:
+    """scenario (sensitivity analysis only): {"qb": {team: gsis_id}, "temp": {game_id: deg F}}."""
     P = prepare(games, team_stats, qb_stats)
     allseasons = sorted(set(games.season))
     inj_t = context.injury_table(allseasons)
@@ -437,7 +442,7 @@ def build_all(games: pd.DataFrame, team_stats: pd.DataFrame, qb_stats: pd.DataFr
     injq = {(r.season, r.week, r.team, r.gsis_id) for r in iq.itertuples()} if len(iq) else set()
     extras = {"inj": inj, "injq": injq, "depth": context.DepthCharts([s for s in allseasons if s >= 2025]),
               "clim": {s: context.venue_climatology(games, s) for s in seasons},
-              "coach_cr": _coach_cr_factory(P["tg"]), "home_stadium": _home_stadiums(games)}
+              "coach_cr": _coach_cr_factory(P["tg"]), "home_stadium": _home_stadiums(games), "scenario": scenario}
     locks = week_locks(games)
     locks = locks[(locks.season_type == "REG") & locks.season.isin(seasons) & locks.week.between(*weeks)]
     out = []

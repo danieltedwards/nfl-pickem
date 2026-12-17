@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "_macros.html" import res %}
+{% block title %}{{ b.name }}{% endblock %}{% block h1 %}Saved board · {{ b.name }}{% endblock %}
+{% block body %}
+<div class="card"><div class="mut">{{ b.season }} W{{ b.week }} · model {{ b.model_id }} · created {{ b.created_utc }} · {{ b.snapshots|length }} snapshot(s)</div>
+<p><a class="btn sec" href="/pickem?season={{ b.season }}&week={{ b.week }}&model={{ b.model_id }}">Open builder for this week</a></p></div>
+{% for s in b.snapshots|reverse %}<div class="card tw" style="margin-top:14px{% if s.id == snap %};border-color:#1f5134{% endif %}"><h2>Snapshot {{ s.id }}</h2>
+<div class="mut">saved {{ s.created_utc }} · n={{ s.spec.n or 'all' }} · locked {{ s.spec.locked|length }} · rejected {{ s.spec.rejected|length }} · forced sides {{ s.spec.forced_side|length }} · expected wins {{ "%.2f"|format(s.summary.expected_wins or 0) }}</div>
+<table><tr><th>#</th><th>Pick</th><th class="num">Line used</th><th class="num">P(win) at save</th><th>Status</th><th>Graded now</th></tr>
+{% for p in s.picks %}<tr><td>{{ p.rank }}</td><td><b>{{ p.pick_team }} {{ p.pick_spread|spread }}</b></td><td class="num">{{ p.home_spread_used|spread }} <span class="mut">{{ p.line_source }}</span></td><td class="num">{{ p.p_win|pct }}</td><td>{{ p.status }}</td><td>{{ res(p.graded if p.graded != 'pending' else '') }}</td></tr>{% endfor %}</table></div>{% endfor %}
+{% endblock %}

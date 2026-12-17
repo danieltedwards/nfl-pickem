@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}GRIDIRON OS{% endblock %} · GRIDIRON OS</title><link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%2311a34a'/><path d='M3 8h10M8 3v10' stroke='white' stroke-width='1.6'/></svg>">
+</head><body><div class="layout">
+<nav class="side"><div class="brand">GRIDIRON <span>OS</span></div>
+{% set icons = {"command":"◎","board":"▤","matchup":"⚔","pickem":"✓","parlay":"⛓","engines":"⚙","lab":"⚗","tracker":"↗","data":"⛁","settings":"☰"} %}
+{% for href, label, key in nav %}<a href="{{ href }}" class="{{ 'on' if page == key }}"><span class="ico">{{ icons[key] }}</span>{{ label }}</a>{% endfor %}
+<div class="prov" style="margin:18px 8px">Active engine<br><b style="color:#e5e7eb">{{ active_name }}</b><br><br>
+Current week: {{ cur_season }} W{{ cur_week }}<br>
+Schedule data: {% if prov.schedule_age_hours is not none %}{{ "%.0f"|format(prov.schedule_age_hours) }} h old{% else %}unknown{% endif %}</div>
+</nav>
+<main class="main">
+<div class="top"><button class="menu-btn sec">☰</button><h1>{% block h1 %}{% endblock %}</h1>
+<span class="chip">Engine <b>{{ active_name }}</b></span>
+<span class="chip {{ 'warn' if prov.stale else 'ok' }}" title="nflverse schedules/lines retrieved {{ prov.sources.get('schedules',{}).get('retrieved_at_utc','?') }}">Data {{ 'STALE' if prov.stale else 'fresh' }} · schedules {% if prov.schedule_age_hours is not none %}{{ "%.0f"|format(prov.schedule_age_hours) }}h{% else %}?{% endif %}</span>
+<span class="chip">{{ now.tz_convert(tz).strftime('%a %b %-d %-I:%M %p') }} {{ tz.split('/')[-1].replace('_',' ') }}</span></div>
+{% block body %}{% endblock %}
+<div class="prov" style="margin-top:28px">Sources: nflverse (schedules, lines = consensus closing/current <code>spread_line</code>, play-by-play, injuries, depth charts, snap counts) via GitHub release assets ·
+predictions: walk-forward out-of-sample engines (artifacts/v2, artifacts/app/predictions) · contest lines: entered by you · weather: Open-Meteo when fetched.
+<a href="/data">Data Center</a> shows every file, timestamp and checksum.</div>
+</main></div><script src="/static/app.js"></script></body></html>

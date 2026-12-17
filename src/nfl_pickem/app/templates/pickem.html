@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% from "_macros.html" import model_select, week_select, res %}
+{% block title %}Pick'em Builder{% endblock %}{% block h1 %}Pick'em Builder · {{ season }} W{{ week }}{% endblock %}
+{% block body %}
+<form method="post" action="/pickem">
+<div class="card"><div class="inline" style="display:flex;gap:10px;flex-wrap:wrap;align-items:end">{{ model_select(models, model) }}{{ week_select(weeks, season, week) }}
+<label>Picks<select name="n">{% for k in range(1, 17) %}<option {{ 'selected' if spec.n == k }}>{{ k }}</option>{% endfor %}<option value="all" {{ 'selected' if spec.n is none }}>all eligible</option></select></label>
+<label title="Abstain from games whose edge P(win) − P(loss) is below this">Min edge<input type="number" step="0.01" min="0" max="1" name="min_edge" value="{{ spec.min_edge if spec.min_edge is not none else '' }}" placeholder="none"></label>
+<button name="action" value="calc">Recalculate</button></div>
+<div class="prov">Locked games always stay in; rejected games never appear and the next-best game replaces them automatically; forcing a side scores your side's own edge (it can be negative). Games that have kicked off are excluded unless locked.</div></div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card"><h2>Your selection · {{ summ.n }} pick(s)</h2>
+{% if picks %}<table><tr><th>#</th><th>Pick</th><th class="num">Line</th><th class="num">P(win)</th><th class="num">P(push)</th><th class="num">Edge</th><th>Status</th><th>Result</th></tr>
+{% for p in picks %}<tr><td>{{ p.rank }}</td><td><b>{{ p.pick_team }} {{ p.pick_spread|spread }}</b>{% if p.forced %} <span class="pill warn">your side</span>{% endif %}</td><td class="num">{{ p.home_spread_used|spread }} <span class="mut">{{ p.line_source }}</span></td>
+<td class="num">{{ p.p_win|pct }}</td><td class="num">{{ p.p_push|pct }}</td><td class="num {{ 'bad' if p.edge < 0 }}">{{ p.edge|pct }}</td><td><span class="pill {{ p.status }}">{{ p.status }}</span></td><td>{{ res(p.result) }}</td></tr>{% endfor %}</table>
+<div class="grid g3" style="margin-top:10px"><div><div class="kpi">{{ "%.2f"|format(summ.expected_wins) }}</div><div class="mut">expected wins</div></div><div><div class="kpi">{{ summ.p_perfect|pct }}</div><div class="mut">P(perfect)</div></div><div><div class="kpi">{{ "%.2f"|format(summ.expected_pushes) }}</div><div class="mut">expected pushes</div></div></div>
+{{ chart|safe }}
+<div class="inline" style="display:flex;gap:8px;align-items:end;margin-top:8px"><label>Board name<input name="name" placeholder="{{ season }} W{{ week }} board"></label>
+<label>Add to saved board<select name="board_id"><option value="">(new board)</option>{% for b in boards %}<option value="{{ b.id }}">{{ b.name }} · {{ b.season }} W{{ b.week }}</option>{% endfor %}</select></label>
+<button name="action" value="save">Save snapshot</button></div>
+<div class="prov">A save is an immutable snapshot (selection rules, contest lines, picks, probabilities); saving again adds a new snapshot.</div>
+{% else %}<p class="mut">No eligible games.</p>{% endif %}</div>
+<div class="card"><h2>Saved boards</h2><table><tr><th>Name</th><th>Week</th><th>Model</th><th class="num">Snapshots</th></tr>
+{% for b in boards %}<tr><td><a href="/pickem/saved/{{ b.id }}">{{ b.name }}</a></td><td>{{ b.season }} W{{ b.week }}</td><td class="mut">{{ b.model_id }}</td><td class="num">{{ b.n_snap }}</td></tr>{% else %}<tr><td colspan=4 class="mut">None yet.</td></tr>{% endfor %}</table></div></div>
+<div class="card tw" style="margin-top:14px"><h2>All games · lock, reject, choose a side, set contest spreads</h2>
+<table><tr><th>Lock</th><th>Reject</th><th>Matchup</th><th>Kickoff</th><th class="num">Market home</th><th>Contest home</th><th>Side</th><th class="num">P(home)</th><th class="num">P(push)</th><th class="num">P(away)</th><th class="num">Model edge</th></tr>
+{% for r in board %}<tr{% if r.started %} style="opacity:.55"{% endif %}><td><input type="checkbox" name="lock_{{ r.game_id }}" value="1" {{ 'checked' if r.game_id in spec.locked }}></td>
+<td><input type="checkbox" name="rej_{{ r.game_id }}" value="1" {{ 'checked' if r.game_id in spec.rejected }}></td>
+<td><a href="/matchup?game_id={{ r.game_id }}">{{ r.away_team }} @ {{ r.home_team }}</a></td><td class="mut">{{ kick(r.kickoff_utc) }}{{ ' · started' if r.started }}</td>
+<td class="num">{{ r.market_home_spread|spread }}</td><td><input class="sp" name="line__{{ r.game_id }}" value="{{ lines.get(r.game_id, '') }}" placeholder="{{ r.market_home_spread|spread }}"></td>
+<td><select name="side_{{ r.game_id }}"><option value="">model ({{ r.pick_team }})</option><option value="home" {{ 'selected' if spec.forced_side.get(r.game_id)=='home' }}>{{ r.home_team }}</option><option value="away" {{ 'selected' if spec.forced_side.get(r.game_id)=='away' }}>{{ r.away_team }}</option></select></td>
+<td class="num">{{ r.p_home|pct }}</td><td class="num">{{ r.p_push|pct }}</td><td class="num">{{ r.p_away|pct }}</td><td class="num">{{ r.edge|pct }}</td></tr>{% endfor %}</table>
+<p><button name="action" value="calc">Recalculate</button></p></div>
+</form>
+{% endblock %}

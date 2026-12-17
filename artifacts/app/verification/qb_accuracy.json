@@ -1,0 +1,185 @@
+{
+ "overall": 0.8660973251691911,
+ "n": 6206,
+ "by_season": [
+  {
+   "season": 2015,
+   "accuracy": 0.86328125,
+   "n": 512
+  },
+  {
+   "season": 2016,
+   "accuracy": 0.876953125,
+   "n": 512
+  },
+  {
+   "season": 2017,
+   "accuracy": 0.875,
+   "n": 512
+  },
+  {
+   "season": 2018,
+   "accuracy": 0.892578125,
+   "n": 512
+  },
+  {
+   "season": 2019,
+   "accuracy": 0.875,
+   "n": 512
+  },
+  {
+   "season": 2020,
+   "accuracy": 0.8671875,
+   "n": 512
+  },
+  {
+   "season": 2021,
+   "accuracy": 0.8345588235294118,
+   "n": 544
+  },
+  {
+   "season": 2022,
+   "accuracy": 0.8468634686346863,
+   "n": 542
+  },
+  {
+   "season": 2023,
+   "accuracy": 0.8474264705882353,
+   "n": 544
+  },
+  {
+   "season": 2024,
+   "accuracy": 0.8235294117647058,
+   "n": 544
+  },
+  {
+   "season": 2025,
+   "accuracy": 0.8897058823529411,
+   "n": 544
+  },
+  {
+   "season": 2026,
+   "accuracy": 0.9158653846153846,
+   "n": 416
+  }
+ ],
+ "by_source": [
+  {
+   "source": "depth_chart",
+   "accuracy": 0.9010416666666666,
+   "n": 960
+  },
+  {
+   "source": "prev_starter",
+   "accuracy": 0.8597026305756768,
+   "n": 5246
+  }
+ ],
+ "misses_recent": [
+  {
+   "game_id": "2026_09_ARI_SEA",
+   "team": "SEA",
+   "exp": "00-0034869",
+   "actual": "00-0035704",
+   "src": "depth_chart"
+  },
+  {
+   "game_id": "2026_09_BUF_MIN",
+   "team": "MIN",
+   "exp": "00-0035228",
+   "actual": "00-0032950",
+   "src": "depth_chart"
+  },
+  {
+   "game_id": "2026_09_CLE_NO",
+   "team": "CLE",
+   "exp": "00-0033537",
+   "actual": "00-0040668",
+   "src": "depth_chart"
+  },
+  {
+   "game_id": "2026_10_BUF_NYJ",
+   "team": "NYJ",
+   "exp": "00-0030565",
+   "actual": "00-0041056",
+   "src": "depth_chart"
+  },
+  {
+   "game_id": "2026_10_NE_DET",
+   "team": "NE",
+   "exp": "00-0039851",
+   "actual": "00-0038476",
+   "src": "depth_chart"
+  },
+  {
+   "game_id": "2026_10_SEA_LV",
+   "team": "SEA",
+   "exp": "00-0034869",
+   "actual": "00-0035704",
+   "src": "depth_chart"
+  },
+  {
+   "game_id": "2026_11_ARI_KC",
+   "team": "ARI",
+   "exp": "00-0041561",
+   "actual": "00-0026300",
+   "src": "depth_chart"
+  },
+  {
+   "game_id": "2026_12_NE_LAC",
+   "team": "LAC",
+   "exp": "00-0036355",
+   "actual": "00-0040464",
+   "src": "depth_chart"
+  },
+  {
+   "game_id": "2026_12_SEA_SF",
+   "team": "SF",
+   "exp": "00-0037834",
+   "actual": "00-0036972",
+   "src": "depth_chart"
+  },
+  {
+   "game_id": "2026_12_WAS_ARI",
+   "team": "ARI",
+   "exp": "00-0041561",
+   "actual": "00-0026300",
+   "src": "depth_chart"
+  },
+  {
+   "game_id": "2026_13_DET_ATL",
+   "team": "ATL",
+   "exp": "00-0039917",
+   "actual": "00-0027973",
+   "src": "depth_chart"
+  },
+  {
+   "game_id": "2026_13_GB_NO",
+   "team": "NO",
+   "exp": "00-0040743",
+   "actual": "00-0039376",
+   "src": "depth_chart"
+  },
+  {
+   "game_id": "2026_13_PHI_ARI",
+   "team": "ARI",
+   "exp": "00-0041561",
+   "actual": "00-0039577",
+   "src": "depth_chart"
+  },
+  {
+   "game_id": "2026_13_WAS_TEN",
+   "team": "WAS",
+   "exp": "00-0039910",
+   "actual": "00-0032268",
+   "src": "depth_chart"
+  },
+  {
+   "game_id": "2026_14_NO_CAR",
+   "team": "NO",
+   "exp": "00-0040743",
+   "actual": "00-0039376",
+   "src": "depth_chart"
+  }
+ ]
+}

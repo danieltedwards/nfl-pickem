@@ -60,6 +60,10 @@ def select_picks(board: pd.DataFrame, spec: SelectionSpec | None = None, now: pd
     out = pd.concat([locked.sort_values(["edge", "game_id"], ascending=[False, True]), pool.head(k)])
     out = out.sort_values(["edge", "game_id"], ascending=[False, True]).reset_index(drop=True)
     out["rank"] = np.arange(1, len(out) + 1)
+    return _grade(out)
+
+
+def _grade(out: pd.DataFrame) -> pd.DataFrame:
     if "cm" in out:
         m = np.where(out.pick_side == "home", out.cm, -out.cm).astype(float)
         out["pick_cover_margin"] = m
@@ -68,7 +72,25 @@ def select_picks(board: pd.DataFrame, spec: SelectionSpec | None = None, now: pd
 
 
 def select_all_weeks(c: pd.DataFrame, n: int | None = 5, min_edge: float | None = None) -> pd.DataFrame:
-    """Historical selection for every (season, week) in c with the same rule."""
+    """Historical selection for every (season, week) in c with the same rule as `select_picks`
+    (no locks, rejections or forced sides). Vectorised; identical to looping select_picks per week."""
+    b = c.dropna(subset=["conf", "line"]).dropna(subset=["p_home", "p_away"])
+    if b.empty:
+        return c.head(0)
+    b = side_columns(b)
+    if min_edge is not None:
+        b = b[b.edge >= min_edge]
+    b = b.assign(status="model").sort_values(["season", "week", "edge", "game_id"],
+                                              ascending=[True, True, False, True], kind="mergesort")
+    rank = b.groupby(["season", "week"], sort=False).cumcount().to_numpy() + 1
+    b["rank"] = rank
+    if n is not None:
+        b = b[b["rank"] <= n]
+    return _grade(b.reset_index(drop=True))
+
+
+def _select_all_weeks_loop(c: pd.DataFrame, n: int | None = 5, min_edge: float | None = None) -> pd.DataFrame:
+    """Reference implementation (per-week loop), kept for the equivalence test."""
     parts = []
     for (s, w), d in c.dropna(subset=["conf", "line"]).groupby(["season", "week"], sort=True):
         parts.append(select_picks(d, SelectionSpec(n=n, min_edge=min_edge, exclude_started=False)))

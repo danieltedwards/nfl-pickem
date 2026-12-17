@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% from "_macros.html" import model_select, res %}
+{% block title %}Performance{% endblock %}{% block h1 %}Performance Tracker{% endblock %}
+{% block body %}
+<div class="card"><form class="inline" method="get">{{ model_select(models, model) }}<label>Picks per week<input type="number" name="n" min="1" max="16" value="{{ n }}"></label>
+<label>Weeks<select name="weeks"><option value="1:14" {{ 'selected' if weeks=='1:14' }}>1-14 (contest)</option><option value="1:18" {{ 'selected' if weeks=='1:18' }}>1-18 (full season)</option></select></label><button>Show</button></form></div>
+<div class="grid g3" style="margin-top:14px">{% for k in ['historical','validation','prospective'] %}{% set r = rec[k] %}<div class="card"><h2>{{ r.label }}</h2><div class="kpi">{{ r.record }}</div>
+<div class="mut">{{ r.pct|pct }}{% if r.perfect_weeks is defined %} · {{ r.perfect_weeks }} perfect weeks of {{ r.weeks }}{% endif %}{% if r.brier is defined %} · Brier {{ "%.5f"|format(r.brier) }}{% endif %}{% if k == 'prospective' %} · {{ r.pending }} pending{% endif %}</div>
+{% if r.warning %}<div class="warn" style="margin-top:6px">{{ r.warning }}</div>{% endif %}{% if r.note %}<div class="mut" style="margin-top:6px">{{ r.note }}</div>{% endif %}</div>{% endfor %}</div>
+<div class="note" style="margin-top:14px">The three records are kept apart on purpose. <b>Historical</b> (2016-2024) is where engines and settings were developed. <b>Validation</b> (2025 and 2026 W1-14) was not used to choose V2 settings (2026 was seen by V1). <b>Prospective</b> counts only picks frozen in an immutable version before kickoff.</div>
+<div class="card" style="margin-top:14px"><h2>Cumulative wins − losses, 2016-2026</h2>{{ chart|safe }}</div>
+<div class="grid g2" style="margin-top:14px">{% for k in ['historical','validation'] %}<div class="card tw"><h2>{{ rec[k].label }} · by season</h2><table><tr><th>Season</th><th class="num">Record</th><th class="num">Pct</th><th class="num">Perfect</th><th class="num">46+ pace</th></tr>
+{% for s in rec[k].by_season %}<tr><td>{{ s.season }}</td><td class="num">{{ s.record }}</td><td class="num">{{ s.pct|pct }}</td><td class="num">{{ s.perfect }}</td><td class="num">{{ '✓' if s.W >= 46 else '' }}</td></tr>{% endfor %}</table></div>{% endfor %}</div>
+<div class="card tw" style="margin-top:14px"><h2>Prospective picks</h2><table><tr><th>Week</th><th>#</th><th>Pick</th><th class="num">P(cover)</th><th>Version</th><th>Result</th></tr>
+{% for p in rec.prospective.picks %}<tr><td>{{ p.season }} W{{ p.week }}</td><td>{{ p.rank }}</td><td>{{ p.pick_team }} {{ p.pick_spread|spread }}</td><td class="num">{{ p.p_cover|pct }}</td><td class="mut">{{ p.version_id }}</td><td>{{ res(p.result) }}</td></tr>{% else %}<tr><td colspan=6 class="mut">No frozen picks for this model.</td></tr>{% endfor %}</table></div>
+<div class="card tw" style="margin-top:14px"><h2>All models · top {{ n }}, weeks {{ weeks }}</h2><table><tr><th>Model</th><th>Family</th><th class="num">Historical</th><th class="num">Hist %</th><th class="num">Brier</th><th class="num">Validation</th><th class="num">Val %</th><th class="num">Prospective</th></tr>
+{% for c in comp %}<tr><td><a href="/tracker?model={{ c.id }}&n={{ n }}&weeks={{ weeks }}">{{ c.name }}</a></td><td>{{ c.family }}</td><td class="num">{{ c.historical }}</td><td class="num">{{ c.hist_pct|pct }}</td><td class="num {{ 'good' if c.brier < 0.25 }}">{{ "%.5f"|format(c.brier) }}</td><td class="num">{{ c.validation }}</td><td class="num">{{ c.val_pct|pct }}</td><td class="num">{{ c.prospective }}</td></tr>{% endfor %}</table>
+<div class="prov">V1 retrospective 50-20: its 2026 W1-14 validation record is in-sample (tuned on those outcomes).</div></div>
+{% endblock %}

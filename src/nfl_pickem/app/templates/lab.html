@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "_macros.html" import job_row %}
+{% block title %}Backtesting Lab{% endblock %}{% block h1 %}Backtesting Lab{% endblock %}
+{% block body %}
+<div class="grid g2">
+<div class="card"><h2>Statistical investigations</h2><table><tr><th>Study</th><th>Last run</th><th></th></tr>
+{% for k, (title, fn) in study_names.items() %}<tr><td><a href="/lab/study/{{ k }}">{{ title }}</a></td><td class="mut">{{ studies[k].created_utc[:16] if studies[k] else 'never' }}</td>
+<td><form method="post" action="/lab/run"><input type="hidden" name="study" value="{{ k }}"><button class="sec">Run</button></form></td></tr>{% endfor %}</table>
+<div class="prov">Studies use the stored out-of-sample predictions. Any rule that is <i>selected</i> (a threshold, a specialist) is chosen on an earlier block and judged on later seasons only.</div></div>
+<div class="card"><h2>Run a study on another model</h2><form method="post" action="/lab/run" class="inline">
+<label>Study<select name="study">{% for k in ['selection_counts','splits','thresholds'] %}<option value="{{ k }}">{{ study_names[k][0] }}</option>{% endfor %}</select></label>
+<label>Model<select name="model">{% for m in models %}<option value="{{ m.id }}" {{ 'selected' if m.id == settings.active_model }}>{{ m.name }}</option>{% endfor %}</select></label><button>Run</button></form>
+<h3>New model backtest</h3><p class="mut">Build a configuration in the <a href="/engines">Prediction Engine Builder</a>; it runs here as a job with live progress.</p></div></div>
+<div class="card" style="margin-top:14px"><h2>Jobs</h2><div class="tw"><table><tr><th>Job</th><th>Kind</th><th>Subject</th><th>Status</th><th>Created (UTC)</th></tr>{% for j in jobs_all %}{{ job_row(j) }}{% else %}<tr><td colspan=5 class="mut">No jobs yet.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}
