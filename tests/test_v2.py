@@ -65,7 +65,8 @@ def test_probabilities_sum_to_one():
 def test_top_picks_distinct_and_ranked():
     from nfl_pickem.v2.evaluate import top_picks
     c = pd.DataFrame({"game_id": list("abcdefg"), "season": 2020, "week": 3, "line": 3.5,
-                      "conf": [.1, .5, .3, .3, .2, .05, .4], "p_home": .5, "p_away": .45, "cm": 1.0})
+                      "conf": [.1, .5, .3, .3, .2, .05, .4], "cm": 1.0})
+    c["p_home"], c["p_away"] = .5 + c.conf / 2, .5 - c.conf / 2  # conf is defined as |p_home - p_away|
     p = top_picks(c)
     assert list(p.game_id) == ["b", "g", "c", "d", "e"] and p.game_id.is_unique
 
@@ -80,6 +81,8 @@ def test_live_settle_matches_backtest(tmp_path, monkeypatch):
     monkeypatch.setattr(live, "LIVE", tmp_path)
     monkeypatch.setattr(live, "TRACKER", tmp_path / "t.csv")
     monkeypatch.setattr(live, "V1_LIVE", tmp_path / "none")
+    from nfl_pickem.v2 import versions
+    monkeypatch.setattr(versions, "ROOT", tmp_path / "versions")
     live.predict(2026, 14, now=pd.Timestamp("2026-09-01", tz="UTC"))
     live.settle(2026, 14)
     t = pd.read_csv(tmp_path / "t.csv")
@@ -88,3 +91,59 @@ def test_live_settle_matches_backtest(tmp_path, monkeypatch):
     got = t[t.engine == "10_ensemble"].sort_values("rank")
     assert list(got.game_id) == list(ref.game_id)
     assert list(got.result.fillna("")) == list(ref.result)
+
+
+def test_versions_are_immutable(tmp_path, monkeypatch):
+    import pandas as pd
+    import pytest
+    from nfl_pickem.v2 import versions
+    monkeypatch.setattr(versions, "ROOT", tmp_path)
+    t = pd.Timestamp("2026-12-01T12:00:00Z")
+    meta = {"lock_utc": "2026-12-04T01:15:00+00:00"}
+    v1 = versions.write_version(2026, 14, {"picks.csv": "a\n1\n"}, t, meta)
+    with pytest.raises(FileExistsError):
+        versions.write_version(2026, 14, {"picks.csv": "a\n2\n"}, t, meta)
+    v2 = versions.write_version(2026, 14, {"picks.csv": "a\n3\n"}, t + pd.Timedelta(hours=1), meta)
+    v3 = versions.write_version(2026, 14, {"picks.csv": "a\n4\n"}, pd.Timestamp("2026-12-05T00:00:00Z"), meta)
+    assert versions.official(2026, 14) == v2          # latest pre-lock version
+    assert versions.read(2026, 14, v1).a.iloc[0] == 1  # first version untouched
+    with pytest.raises(ValueError):                   # post-lock version cannot be made official
+        versions.designate(2026, 14, v3, now=pd.Timestamp("2026-12-02T00:00:00Z"))
+    with pytest.raises(ValueError):                   # no designation after the lock
+        versions.designate(2026, 14, v1, now=pd.Timestamp("2026-12-06T00:00:00Z"))
+    versions.designate(2026, 14, v1, now=pd.Timestamp("2026-12-02T00:00:00Z"))
+    assert versions.official(2026, 14) == v1
+    assert all(v["verified"] for v in versions.list_versions(2026, 14))
+
+
+def test_reprice_reproduces_every_model_and_moves_correctly():
+    import numpy as np
+    import pytest
+    from nfl_pickem.v2 import registry as R
+    if not (R.V2_OUT / "final_10_ensemble.parquet").exists():
+        pytest.skip("V2 outputs not built")
+    for m in ["v2:09_market_adjusted_margin", "v2:10_ensemble", "v1:champion"]:
+        t = R.load(m).dropna(subset=["p_home"]).tail(300)
+        r = R.reprice(m, t, t.line.to_numpy())
+        assert np.nanmax(np.abs(r.p_home - t.p_home)) < 1e-9
+        worse = R.reprice(m, t, t.line.to_numpy() + 3.0)   # home must win by 3 more
+        assert (worse.p_home <= r.p_home + 1e-12).all()
+        assert np.allclose(worse.p_home + worse.p_away + worse.p_push, 1)
+
+
+def test_select_picks_lock_reject_force():
+    import pandas as pd
+    from nfl_pickem.v2.selection import SelectionSpec, select_picks
+    b = pd.DataFrame({"game_id": list("abcdefg"), "p_home": [.60, .40, .55, .52, .50, .45, .58],
+                      "p_away": [.40, .60, .45, .48, .50, .55, .42], "p_push": 0.0})
+    base = select_picks(b, SelectionSpec(n=3))
+    assert list(base.game_id) == ["a", "b", "g"]
+    r = select_picks(b, SelectionSpec(n=3, rejected=["a"]))            # replacement fills in
+    assert list(r.game_id) == ["b", "g", "c"]
+    r = select_picks(b, SelectionSpec(n=3, locked=["e"]))              # lock a weak game
+    assert set(r.game_id) == {"a", "b", "e"} and r.set_index("game_id").status["e"] == "locked"
+    r = select_picks(b, SelectionSpec(n=2, locked=["a"], forced_side={"a": "away"}))
+    ra = r.set_index("game_id").loc["a"]
+    assert ra.pick_side == "away" and abs(ra.edge + 0.2) < 1e-12 and bool(ra.forced)
+    assert len(select_picks(b, SelectionSpec(n=None))) == 7
+    assert list(select_picks(b, SelectionSpec(n=None, min_edge=0.11)).game_id) == ["a", "b", "g"]

@@ -12,9 +12,9 @@ def main() -> None:
     r = sub.add_parser("run", help="walk-forward all 10 engines + ensemble (~4 min)")
     r.add_argument("--early-line", action="store_true")
     sub.add_parser("report", help="audits + comparative report")
-    p = sub.add_parser("predict", help="write the weekly board and freeze picks")
+    p = sub.add_parser("predict", help="write a new immutable prediction version for the week")
     p.add_argument("--season", type=int, required=True); p.add_argument("--week", type=int, required=True)
-    p.add_argument("--refreeze", action="store_true")
+    p.add_argument("--note", default="")
     s = sub.add_parser("settle", help="grade frozen V1+V2 picks, update the prospective tracker")
     s.add_argument("--season", type=int, required=True); s.add_argument("--week", type=int, required=True)
     a = ap.parse_args()
@@ -26,7 +26,9 @@ def main() -> None:
     elif a.cmd == "report":
         print(finalize.run())
     elif a.cmd == "predict":
-        print(live.predict(a.season, a.week, freeze=not a.refreeze))
+        md, vid = live.predict(a.season, a.week, note=a.note)
+        print(md)
+        print(f"Saved immutable version {vid}")
     elif a.cmd == "settle":
         print(live.settle(a.season, a.week))
 

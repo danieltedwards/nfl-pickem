@@ -128,29 +128,48 @@ def markdown(board: pd.DataFrame, pk: pd.DataFrame, meta: dict) -> str:
     return "\n".join(L) + "\n"
 
 
-def predict(season: int, week: int, freeze: bool = True, now: pd.Timestamp | None = None) -> str:
+def predict(season: int, week: int, now: pd.Timestamp | None = None, note: str = "") -> tuple[str, str]:
+    """Write a NEW immutable prediction version (never overwrites). Returns (markdown, version_id)."""
+    from nfl_pickem.v2 import versions
     board, pk, meta = week_board(season, week, now)
-    LIVE.mkdir(parents=True, exist_ok=True)
-    stamp = f"{season}_w{week:02d}"
+    meta["lock_utc"] = str(pd.to_datetime(board.kickoff_utc, utc=True).min())
+    meta["source"], meta["note"] = "predict", note
     md = markdown(board, pk, meta)
-    board.to_csv(LIVE / f"board_{stamp}.csv", index=False)
-    (LIVE / f"board_{stamp}.md").write_text(md)
-    (LIVE / f"meta_{stamp}.json").write_text(json.dumps(meta, indent=1))
-    pf = LIVE / f"picks_{stamp}.csv"
-    if freeze and pf.exists():
-        old = pd.read_csv(pf)
-        print(f"{pf.name} already frozen at {old.frozen_utc.iloc[0]}; not overwritten (use --refreeze).")
-    else:
-        pk.assign(frozen_utc=meta["generated_utc"]).to_csv(pf, index=False)
-    return md
+    gen = pd.Timestamp(meta["generated_utc"])
+    vid = versions.write_version(season, week, {"board.csv": board.to_csv(index=False),
+                                                "picks.csv": pk.assign(frozen_utc=meta["generated_utc"]).to_csv(index=False),
+                                                "board.md": md}, gen, meta)
+    LIVE.mkdir(parents=True, exist_ok=True)
+    (LIVE / f"board_{season}_w{week:02d}.md").write_text(md)  # convenience copy of the latest version
+    return md, vid
+
+
+def official_picks(season: int, week: int) -> tuple[pd.DataFrame, str]:
+    from nfl_pickem.v2 import versions
+    vid = versions.official(season, week)
+    if vid is None:
+        legacy = LIVE / f"picks_{season}_w{week:02d}.csv"
+        if legacy.exists():
+            return pd.read_csv(legacy), "legacy"
+        raise FileNotFoundError(f"no prediction version for {season} W{week}")
+    return versions.read(season, week, vid), vid
+
+
+def latest_games() -> pd.DataFrame:
+    """Freshest scores available: raw cached nflverse schedules if present, else the processed V2 games."""
+    from nfl_pickem import data as data_mod
+    try:
+        return data_mod.build_games(data_mod.load_raw_schedules())
+    except FileNotFoundError:
+        return pd.read_parquet(V2 / "games.parquet")
 
 
 def settle(season: int, week: int) -> str:
     """Grade frozen V2 picks (all engines) and V1 frozen picks from raw nflverse scores; update the tracker."""
     from nfl_pickem import data as data_mod
     stamp = f"{season}_w{week:02d}"
-    games = data_mod.build_games(data_mod.load_raw_schedules()).set_index("game_id")
-    v2 = pd.read_csv(LIVE / f"picks_{stamp}.csv")
+    games = latest_games().set_index("game_id")
+    v2, vid = official_picks(season, week)
     rows = [v2.assign(version="V2", home_spread_at_pick=v2.home_spread)[
         ["version", "engine", "season", "week", "rank", "game_id", "pick_side", "pick_team", "pick_spread",
          "home_spread_at_pick", "p_cover", "frozen_utc"]]]
@@ -167,6 +186,7 @@ def settle(season: int, week: int) -> str:
     m = np.where(t.pick_side == "home", hcm, -hcm)
     t["pick_cover_margin"] = m
     t["result"] = np.where(np.isnan(m), "", np.where(m > 0, "W", np.where(m < 0, "L", "P")))
+    t["version_id"] = np.where(t.version == "V2", vid, "v1_frozen")
     t["settled_utc"] = np.where(t.result != "", datetime.now(timezone.utc).isoformat(), "")
     old = pd.read_csv(TRACKER) if TRACKER.exists() else pd.DataFrame()
     if len(old):

@@ -81,22 +81,16 @@ def season_metrics(c: pd.DataFrame, weeks_top=(1, 14), n=5) -> pd.DataFrame:
 
 
 def top_picks(c: pd.DataFrame, n: int = 5) -> pd.DataFrame:
-    """Five distinct games per week, ranked by P(win) - P(loss); tie-break by game_id."""
+    """Five distinct games per week, ranked by P(win) - P(loss); tie-break by game_id.
+    Thin wrapper over selection.select_picks (the general n-pick / lock / reject / force-side selector)."""
+    from nfl_pickem.v2.selection import SelectionSpec, select_picks
     c = c.dropna(subset=["conf", "line"])
-    out = []
-    for (s, w), d in c.groupby(["season", "week"], sort=True):
-        t = d.sort_values(["conf", "game_id"], ascending=[False, True]).head(n).copy()
-        t["rank"] = np.arange(1, len(t) + 1)
-        out.append(t)
+    out = [select_picks(d, SelectionSpec(n=n, exclude_started=False)) for _, d in c.groupby(["season", "week"], sort=True)]
     if not out:
         return c.head(0).assign(rank=[], pick_side=[], result=[])
     p = pd.concat(out, ignore_index=True)
-    p["pick_side"] = np.where(p.p_home >= p.p_away, "home", "away")
-    m = np.where(p.pick_side == "home", p.cm, -p.cm)
-    p["pick_cover_margin"] = m
-    p["result"] = np.where(np.isnan(m), "", np.where(m > 0, "W", np.where(m < 0, "L", "P")))
-    p["p_cover"] = np.where(p.pick_side == "home", p.p_home, p.p_away)
-    return p
+    p["p_cover"] = p.p_win
+    return p.drop(columns=["engine_side", "forced", "p_win", "p_loss", "edge", "status"])
 
 
 def brier_by_season(c: pd.DataFrame) -> pd.Series:
