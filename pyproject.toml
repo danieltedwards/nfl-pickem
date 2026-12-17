@@ -1,0 +1,21 @@
+[project]
+name = "nfl-pickem"
+version = "0.1.0"
+description = "Reproducible NFL against-the-spread pick'em research and weekly prediction engine"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.0", "pandas>=2.2", "pyarrow>=15", "duckdb>=1.0", "scikit-learn>=1.4",
+  "scipy>=1.12", "optuna>=3.6", "pydantic>=2.6", "PyYAML>=6.0", "requests>=2.31", "matplotlib>=3.8",
+]
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+[project.scripts]
+nfl-pickem = "nfl_pickem.cli:main"
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

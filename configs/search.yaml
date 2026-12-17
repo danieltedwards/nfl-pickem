@@ -1,0 +1,15 @@
+# Search space (documented; implemented in src/nfl_pickem/optimize.py)
+objective: "mean top-5 wins/week - 0.25*SD(per-season mean) + 0.05*perfect-week rate (Weeks 1-14)"
+weighted:
+  trials_per_fold: 2000
+  sampler: optuna TPE (multivariate, seeded), original config enqueued as trial 0
+  group_weights: uniform [0,1] per group, < 0.25 -> 0 (sparsity), normalised to sum 1
+  groups: 20 original + turnover_regression + market_favorite
+  speed: [f (0.80/game), m (0.90), s (0.97)]
+  residualize_on_spread: [false, true]
+  signs: [fixed (+1, original intuition), signed (each group +/-1 learned)]
+regression:
+  ridge: {alpha: [10, 100, 1000, 10000], feature_sets: [all_m, all_s, core]}
+  logistic: {C: [0.001, 0.01, 0.1], feature_sets: [all_m, all_s, core]}
+  hist_gradient_boosting: {depth: [2, 3], lr: [0.03, 0.1], iters: 150, feature_sets: [all_s, core], refit: season}
+fixed_feature_params: {ats_shrinkage_k: 20, season_carry: 0.6, qb_prior_dropbacks: 250, history_seasons: 5}

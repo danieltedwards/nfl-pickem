@@ -1,0 +1,31 @@
+{
+  "weights": {
+    "off_def_matchup": 0.0,
+    "home_away_ats": 0.6468809647919254,
+    "qb_perf": 0.4955942713014332,
+    "qb_avail": 0.0,
+    "team_ats_after_result": 0.0,
+    "qb_after_result": 0.0,
+    "recent_form": 0.6660013631792026,
+    "other_injuries": 0.5226601973001384,
+    "rush_matchup": 0.7330475771500614,
+    "pass_matchup": 0.0,
+    "qb_weather": 0.0,
+    "season_ats": 0.2690266527965532,
+    "indoor_outdoor": 0.9342670872801717,
+    "climate": 0.9667578646537378,
+    "coaching_matchups": 0.4247534424837217,
+    "divisional": 0.0,
+    "weather": 0.2842332611939121,
+    "special_teams": 0.0,
+    "playoff": 0.8181509681323842,
+    "rest_travel": 0.9959474330080118,
+    "turnover_regression": 0.5746073742322204,
+    "market_favorite": 0.7368496935848471
+  },
+  "speed": "f",
+  "residualize": true,
+  "signs": {},
+  "late_info": false,
+  "name": "weighted_search"
+}

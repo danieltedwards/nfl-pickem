@@ -1,0 +1,93 @@
+# NFL Pick'em ATS engine
+
+A reproducible research and weekly prediction engine. It ranks both sides of every NFL game against the spread and picks the five strongest games each week. Results reports: `artifacts/reports/FINAL_REPORT.md`. Pre-declared protocol: `docs/EVALUATION_PLAN.md`.
+
+## Install
+
+```bash
+cd nfl-pickem
+pip install -e .            # or: pip install -r requirements.lock.txt
+python -m pytest -q          # 18 tests: grading, selection, leakage/as-of, spread sign
+```
+
+## One-time historical setup (about 5 minutes, about 350 MB)
+
+```bash
+python -m nfl_pickem ingest --seasons 2010:2026                 # nflverse schedules, pbp, injuries, depth charts
+python -m nfl_pickem build  --seasons 2015:2026                 # games, team/QB game stats, as-of features
+python -m nfl_pickem audit-data --season 2026                   # coverage, conflicts, prior-claim verification
+python -m nfl_pickem backtest --season 2016:2026 --weeks 1:14 --config original
+python -m nfl_pickem optimize --outer 2022:2026 --trials 2000 --seed 42 --final   # honest nested + live champion
+python -m nfl_pickem insample --season 2026 --weeks 1:14 --trials 5000            # labelled IN-SAMPLE fit
+```
+
+`--config` accepts `original`, `reduced`, `original_late_info` (sensitivity), a saved model name such as `champion`, or a baseline: `favorites`, `underdogs`, `home`, `away` or `random`.
+
+## Weekly workflow (each Tuesday to Thursday, before the first kickoff)
+
+1. **Refresh data and get the board at consensus lines:**
+   ```bash
+   python -m nfl_pickem predict --season 2026 --week 16 --refresh
+   ```
+   This writes `artifacts/live/board_2026_w16.md` (picks plus every game ranked), with matching `.csv` and `meta_*.json` files.
+2. **Enter the CBS contest lines.** Copy `data/manual/cbs_lines_TEMPLATE.csv` to `data/manual/cbs_2026_w16.csv` and add one row per game:
+   `season,week,home_team,away_team,home_spread,away_spread,captured_at_utc,contest_id,source`.
+   Spreads are favourite-negative, for example `LAC,SF,10.5,-10.5`. The file is checked: spreads must have opposite signs, every row needs a timestamp, and every game must match. A timestamped copy goes to `data/manual/snapshots/`.
+   ```bash
+   python -m nfl_pickem predict --season 2026 --week 16 --lines data/manual/cbs_2026_w16.csv
+   ```
+   Cover probabilities and line-dependent features are **recomputed at the CBS line**; the old score is not simply relabelled.
+3. **After the week:**
+   ```bash
+   python -m nfl_pickem ingest --seasons 2026 --refresh --current 2026
+   python -m nfl_pickem settle --season 2026 --week 16     # grades at the line used, updates artifacts/live/live_tracker.csv
+   ```
+   This live tracker is the only clean prospective test of the engine.
+4. **Off-season:** rebuild with `build`, then re-run `optimize --final`. The previous champion is archived under `artifacts/models/champion/history/`. Do not swap champions mid-season to improve old reports.
+
+Games that have already kicked off are excluded from the board automatically. The lock is the week's first kickoff, or "now" if you run the command after that.
+
+## What the engine uses (all as of the lock)
+
+| Original factor | Implementation | Status |
+|---|---|---|
+| Off/def matchup | opponent-adjusted net EPA/play, success rate, ratings edge vs spread | ✔ pbp |
+| Home/away ATS | home team's home split vs away team's road split, shrunk (k=20) | ✔ |
+| QB performance | expected starter's decayed EPA/dropback (shrunk), CPOE | ✔ |
+| QB availability | expected starter vs team's regular QB: EPA delta; depth chart QB1 (2025+) | ✔ (no timestamped injury times) |
+| Team ATS after W/L | cover rate after the previous SU result and after margin buckets (blowout or narrow) | ✔ |
+| QB after W/L | expected QB's cover rate after his own previous start's result | ✔ |
+| Recent form | last-5 ATS margin, last-5 net EPA, decayed ATS margin | ✔ |
+| Other injuries | previous week's report: status × position weights | ✔ honest; current week = sensitivity only |
+| Rush / pass matchups | rush EPA off vs def; pass EPA plus sack rates | ✔ |
+| QB weather | QB EPA indoors or in cold vs his own baseline (shrunk) | ✔ (climatology, not forecasts) |
+| Season ATS | season cover rate and margin, decayed cover rate | ✔ |
+| Indoor/outdoor | team cover rate under this roof type vs overall | ✔ |
+| Climate | visitor home-climate vs venue climatology delta, dome team into cold | ✔ (prior-season climatology) |
+| Coaching / matchups | head coach career ATS, team-vs-opponent recent ATS | ✔ |
+| Divisional | divisional cover rate in divisional games | ✔ |
+| Game-time weather | **forecasts unavailable**; cold-climatology × underdog proxy | ⚠ proxy |
+| Special teams | decayed special-teams EPA per game | ✔ |
+| Playoff implications | win% difference late in the season (weak proxy) | ⚠ proxy |
+| Rest/travel | rest difference, travel distance, time-zone shift | ✔ |
+
+## Honesty rules built into the code
+
+- Features use only games that ended before the lock (see `tests/test_asof.py`, which scrambles future scores and checks that features don't change).
+- Scalers, calibration and model fits use only earlier data. The nested optimisation chooses each season's champion from earlier seasons only.
+- Historical grading uses the nflverse `spread_line`, a closing-type line. CBS lines were not archived, so historical records are a **closing-line benchmark**.
+- In-sample fits are written to separate `insample` runs and labelled as such everywhere.
+
+## Layout
+
+```
+configs/            original, reduced, late-info sensitivity, search space
+data/raw/           immutable downloads (gitignored), recorded in artifacts/manifests/data_manifest.jsonl
+data/processed/     games, team/QB game stats, features (gitignored; rebuilt by `build`)
+data/manual/        CBS line files, snapshots, prior chat claims for verification
+src/nfl_pickem/     ingest/, features/, models/, backtest/, optimize.py, predict.py, report.py, cli.py
+artifacts/runs/     every backtest/optimisation run: run.json (git commit, config hash, data hash, seed), picks, trials
+artifacts/models/   frozen champion + history
+artifacts/reports/  data audit, final report
+artifacts/live/     weekly boards, picks, settlements, live tracker
+```

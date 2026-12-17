@@ -1,0 +1,28 @@
+# Frozen historical specification: the subjective 20-factor weights from the chat (sum = 100).
+# Benchmark only -- never tuned. Feature mapping: src/nfl_pickem/models/groups.py
+family: weighted
+name: original_20_factor
+speed: m            # medium decay (0.90 per game) for rolling stats
+residualize: false
+late_info: false    # honest: previous-week injury report only
+weights:
+  off_def_matchup: 10
+  home_away_ats: 8
+  qb_perf: 8
+  qb_avail: 7
+  team_ats_after_result: 6
+  qb_after_result: 6
+  recent_form: 6
+  other_injuries: 6
+  rush_matchup: 5
+  pass_matchup: 5
+  qb_weather: 5
+  season_ats: 4
+  indoor_outdoor: 4
+  climate: 4
+  coaching_matchups: 3
+  divisional: 3
+  weather: 3
+  special_teams: 3
+  playoff: 2
+  rest_travel: 2

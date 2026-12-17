@@ -1,0 +1,13 @@
+# Versions this engine was developed and tested with (pip freeze subset)
+duckdb==2.0.1
+matplotlib==3.11.2
+numpy==2.5.3
+optuna==5.1.0
+pandas==3.0.5
+pyarrow==26.0.1
+pydantic==2.13.5
+pytest==9.1.1
+PyYAML==6.0.3
+requests==2.34.2
+scikit-learn==1.10.0
+scipy==1.18.1

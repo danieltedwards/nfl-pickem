@@ -1,0 +1,12 @@
+# Reconstruction of the chat's reduced-feature model (location ATS, ATS after W/L, recent form,
+# overall ATS, margin proxies). Its exact scoring was never recorded; this is an approximation.
+family: weighted
+name: reduced_feature
+speed: m
+residualize: false
+weights:
+  home_away_ats: 8
+  team_ats_after_result: 6
+  recent_form: 6
+  season_ats: 4
+  off_def_matchup: 10
