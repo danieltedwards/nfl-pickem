@@ -34,6 +34,7 @@ jobs:
             data/processed
             artifacts/v2
             !artifacts/v2/live
+            !artifacts/v2/live/**
             artifacts/app/predictions
           key: gridiron-state-${{ github.run_id }}
       - run: deploy/commit.sh "Data refresh $(date -u +%Y-%m-%dT%H:%MZ)" artifacts/v2/live artifacts/manifests data/weather artifacts/app/sensitivity

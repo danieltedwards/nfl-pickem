@@ -19,6 +19,10 @@ runs:
           data/processed
           artifacts/v2
           !artifacts/v2/live
+          !artifacts/v2/live/**
           artifacts/app/predictions
         key: gridiron-state-${{ github.run_id }}
         restore-keys: gridiron-state-
+    # Committed files always win over anything restored from the cache.
+    - shell: bash
+      run: git checkout -- artifacts/v2/live artifacts/manifests 2>/dev/null || true
