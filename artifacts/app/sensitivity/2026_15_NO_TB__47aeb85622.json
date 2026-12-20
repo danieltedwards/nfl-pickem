@@ -1,0 +1,202 @@
+{
+ "game_id": "2026_15_NO_TB",
+ "items": [
+  {
+   "type": "qb",
+   "team": "NO",
+   "qb_id": "00-0039376"
+  }
+ ],
+ "line": 6.5,
+ "rows": [
+  {
+   "engine": "01_original_weighted",
+   "stored_mu": 6.527057455004999,
+   "stored_p_home": 0.5000104891615234,
+   "base_mu": 6.527057455004999,
+   "scen_mu": 6.680318314258574,
+   "base_sd": 12.897815969795165,
+   "scen_sd": 12.897815969795165,
+   "base_p_home": 0.5000104891615234,
+   "scen_p_home": 0.5000699026538702,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "02_optimised_weighted",
+   "stored_mu": 6.490016305164382,
+   "stored_p_home": 0.4998023860846952,
+   "base_mu": 6.490016305164382,
+   "scen_mu": 6.482753362132142,
+   "base_sd": 12.899204390145002,
+   "scen_sd": 12.899204390145002,
+   "base_p_home": 0.4998023860846952,
+   "scen_p_home": 0.49965862585556586,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "03_elo",
+   "stored_mu": 6.476768113330699,
+   "stored_p_home": 0.4999415790312695,
+   "base_mu": 6.476768113330699,
+   "scen_mu": 6.476768113330699,
+   "base_sd": 13.28657266751725,
+   "scen_sd": 13.28657266751725,
+   "base_p_home": 0.4999415790312695,
+   "scen_p_home": 0.4999415790312695,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "04_opp_adjusted_epa",
+   "stored_mu": 5.594113300399934,
+   "stored_p_home": 0.49702893614399474,
+   "base_mu": 5.594113300399934,
+   "scen_mu": 5.594113300399934,
+   "base_sd": 13.33603958704907,
+   "scen_sd": 13.33603958704907,
+   "base_p_home": 0.49702893614399474,
+   "scen_p_home": 0.49702893614399474,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "05_regularised_regression",
+   "stored_mu": 7.112115845061509,
+   "stored_p_home": 0.5100294894293045,
+   "base_mu": 7.112115845061508,
+   "scen_mu": 7.434673390031338,
+   "base_sd": 12.779366769269112,
+   "scen_sd": 12.779366769269112,
+   "base_p_home": 0.5100294894293044,
+   "scen_p_home": 0.5153118449542551,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "06_gradient_boosting",
+   "stored_mu": 10.492612230285353,
+   "stored_p_home": 0.5321506847448355,
+   "base_mu": 10.311477539788285,
+   "scen_mu": 10.498810346707312,
+   "base_sd": 14.25855993806848,
+   "scen_sd": 14.25855993806848,
+   "base_p_home": 0.5306612190189289,
+   "scen_p_home": 0.5321641438666703,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "07_random_forest",
+   "stored_mu": 7.982797534268857,
+   "stored_p_home": 0.5083449947394617,
+   "base_mu": 7.206492679263565,
+   "scen_mu": 7.948084296346342,
+   "base_sd": 13.0197504054394,
+   "scen_sd": 13.012466160290415,
+   "base_p_home": 0.5039736798710036,
+   "scen_p_home": 0.5081487836605061,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "08_bayesian_hierarchical",
+   "stored_mu": 3.3981724866518155,
+   "stored_p_home": 0.49654262287744405,
+   "base_mu": 3.3981203337361987,
+   "scen_mu": 4.8824629300433795,
+   "base_sd": 12.969041124287122,
+   "scen_sd": 13.050353984255409,
+   "base_p_home": 0.49654256644227585,
+   "scen_p_home": 0.498208264996611,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "09_market_adjusted_margin",
+   "stored_mu": 6.822381066053669,
+   "stored_p_home": 0.5123428652787358,
+   "base_mu": 6.822381066053669,
+   "scen_mu": 6.902923652690374,
+   "base_sd": 12.765550905708894,
+   "scen_sd": 12.765550905708894,
+   "base_p_home": 0.5123428652787358,
+   "scen_p_home": 0.515424803338007,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "10_ensemble",
+   "stored_mu": 7.02491448668365,
+   "stored_p_home": 0.5128354941523577,
+   "base_p_home": 0.5128354941523577,
+   "scen_p_home": 0.5183630017860481,
+   "base_mu": null,
+   "scen_mu": null
+  }
+ ],
+ "diagnostics": {
+  "rebuild_vs_stored_max_abs_diff": 0.0,
+  "changed_features": {
+   "x_qb_epa": [
+    0.02540074807113621,
+    0.0997923048529482
+   ],
+   "x_qb_cpoe": [
+    -0.3564156678540788,
+    2.536178517782599
+   ],
+   "away_qb_change": [
+    0.0,
+    1.0
+   ],
+   "x_qb_avail": [
+    0.0,
+    0.07439155678181199
+   ],
+   "away_qb_db": [
+    810.0,
+    589.0
+   ],
+   "x_qb_after_res_cr": [
+    -0.05969505401642494,
+    0.06265205180809763
+   ],
+   "late_away_qb_listed_out": [
+    1.0,
+    0.0
+   ],
+   "x2_qb_loc": [
+    -0.013814246522116647,
+    0.0015707007668722644
+   ],
+   "x2_qb_role": [
+    0.01394624714434693,
+    0.018583290560687075
+   ],
+   "x2_qb_after_loss": [
+    0.018488443971861026,
+    0.012188090242992184
+   ],
+   "x2_qb_pressure": [
+    -0.021920587828393845,
+    -0.03461130499629583
+   ]
+  }
+ },
+ "note": "p_home = unconditional P(home covers) at the market line. Ensemble re-combines the re-fitted members' probabilities with that season's stacking weights (its mu/SD are not re-fitted).",
+ "params": {
+  "game_id": "2026_15_NO_TB",
+  "items": [
+   {
+    "type": "qb",
+    "team": "NO",
+    "qb_id": "00-0039376"
+   }
+  ],
+  "label": "NO starts Spencer Rattler instead of Tyler Shough",
+  "reason": "sources disagree: engine (as of lock)=Tyler Shough, depth chart=Tyler Shough, schedule listing=Spencer Rattler, last starter=Spencer Rattler; expected QB listed Out on this week's report"
+ },
+ "created_utc": "2026-12-20T15:21:26+00:00"
+}
