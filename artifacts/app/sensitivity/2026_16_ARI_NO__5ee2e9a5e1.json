@@ -1,0 +1,198 @@
+{
+ "game_id": "2026_16_ARI_NO",
+ "items": [
+  {
+   "type": "qb",
+   "team": "NO",
+   "qb_id": "00-0039376"
+  }
+ ],
+ "line": 6.0,
+ "rows": [
+  {
+   "engine": "01_original_weighted",
+   "stored_mu": 6.083397256201071,
+   "stored_p_home": 0.4845617847694916,
+   "base_mu": 6.083397256201071,
+   "scen_mu": 5.96057316812012,
+   "base_sd": 12.890925359351794,
+   "scen_sd": 12.890925359351794,
+   "base_p_home": 0.4845617847694916,
+   "scen_p_home": 0.48451536770877285,
+   "base_p_push": 0.030939123414263858,
+   "scen_p_push": 0.030939625918531
+  },
+  {
+   "engine": "02_optimised_weighted",
+   "stored_mu": 6.001263624869034,
+   "stored_p_home": 0.4845558310980488,
+   "base_mu": 6.001263624869034,
+   "scen_mu": 6.009609410574979,
+   "base_sd": 12.892146901037169,
+   "scen_sd": 12.892146901037169,
+   "base_p_home": 0.4845558310980488,
+   "scen_p_home": 0.4847160060723821,
+   "base_p_push": 0.030936840308992908,
+   "scen_p_push": 0.030936831867958148
+  },
+  {
+   "engine": "03_elo",
+   "stored_mu": 4.659870330778828,
+   "stored_p_home": 0.4817869320449049,
+   "base_mu": 4.659870330778828,
+   "scen_mu": 4.659870330778828,
+   "base_sd": 13.27885124158482,
+   "scen_sd": 13.27885124158482,
+   "base_p_home": 0.4817869320449049,
+   "scen_p_home": 0.4817869320449049,
+   "base_p_push": 0.029883832014195755,
+   "scen_p_push": 0.029883832014195755
+  },
+  {
+   "engine": "04_opp_adjusted_epa",
+   "stored_mu": 7.636303949430729,
+   "stored_p_home": 0.49035928769318143,
+   "base_mu": 7.636303949430729,
+   "scen_mu": 7.636303949430729,
+   "base_sd": 13.327396579967301,
+   "scen_sd": 13.327396579967301,
+   "base_p_home": 0.49035928769318143,
+   "scen_p_home": 0.49035928769318143,
+   "base_p_push": 0.029702367513099348,
+   "scen_p_push": 0.029702367513099348
+  },
+  {
+   "engine": "05_regularised_regression",
+   "stored_mu": 6.794562181520568,
+   "stored_p_home": 0.49703560128889906,
+   "base_mu": 6.794562181520568,
+   "scen_mu": 6.756996093246196,
+   "base_sd": 12.77229753248216,
+   "scen_sd": 12.77229753248216,
+   "base_p_home": 0.49703560128889906,
+   "scen_p_home": 0.4964363905452181,
+   "base_p_push": 0.03116665403168678,
+   "scen_p_push": 0.031172219517838773
+  },
+  {
+   "engine": "06_gradient_boosting",
+   "stored_mu": 5.284182451960184,
+   "stored_p_home": 0.4804047114459165,
+   "base_mu": 5.614369873937312,
+   "scen_mu": 4.921324937654445,
+   "base_sd": 14.253630715033886,
+   "scen_sd": 14.253630715033886,
+   "base_p_home": 0.4829933811900323,
+   "scen_p_home": 0.4776005676964514,
+   "base_p_push": 0.02797284397701727,
+   "scen_p_push": 0.027903096504251157
+  },
+  {
+   "engine": "07_random_forest",
+   "stored_mu": 6.5670414429304715,
+   "stored_p_home": 0.48777464498274253,
+   "base_mu": 6.699833872655792,
+   "scen_mu": 6.027616743575294,
+   "base_sd": 13.001989984466231,
+   "scen_sd": 13.011717144085047,
+   "base_p_home": 0.48850525513159015,
+   "scen_p_home": 0.4848243556044218,
+   "base_p_push": 0.03063122817177344,
+   "scen_p_push": 0.030652620121452312
+  },
+  {
+   "engine": "08_bayesian_hierarchical",
+   "stored_mu": 3.2557387938495053,
+   "stored_p_home": 0.4820448667567328,
+   "base_mu": 3.2557692517534385,
+   "scen_mu": 1.883785068127863,
+   "base_sd": 13.002671903577152,
+   "scen_sd": 13.008836630076992,
+   "base_p_home": 0.4820448977156814,
+   "scen_p_home": 0.48098330519648946,
+   "base_p_push": 0.029998731764611763,
+   "scen_p_push": 0.029163167552235136
+  },
+  {
+   "engine": "09_market_adjusted_margin",
+   "stored_mu": 6.429476493668768,
+   "stored_p_home": 0.5003142118657705,
+   "base_mu": 6.429476493668768,
+   "scen_mu": 6.486226585064998,
+   "base_sd": 12.758434050990992,
+   "scen_sd": 12.758434050990992,
+   "base_p_home": 0.5003142118657705,
+   "scen_p_home": 0.5024206867431927,
+   "base_p_push": 0.031243206836787996,
+   "scen_p_push": 0.03123822264079601
+  },
+  {
+   "engine": "10_ensemble",
+   "stored_mu": 6.684682490811672,
+   "stored_p_home": 0.5012175809221191,
+   "base_p_home": 0.5012175809221191,
+   "scen_p_home": 0.5014771182065191,
+   "base_mu": null,
+   "scen_mu": null
+  }
+ ],
+ "diagnostics": {
+  "rebuild_vs_stored_max_abs_diff": 0.0,
+  "changed_features": {
+   "x_qb_epa": [
+    0.053871446275471475,
+    -0.01937615798055574
+   ],
+   "x_qb_cpoe": [
+    10.594458126317999,
+    7.796918906204749
+   ],
+   "home_qb_change": [
+    0.0,
+    1.0
+   ],
+   "x_qb_avail": [
+    0.03796561049773044,
+    -0.035281993758296784
+   ],
+   "home_qb_db": [
+    810.0,
+    629.0
+   ],
+   "x_qb_after_res_cr": [
+    0.03397856517479492,
+    -0.021620843419440594
+   ],
+   "x_qb_weather": [
+    0.01376228143345554,
+    0.007978485779241179
+   ],
+   "x2_qb_loc": [
+    -0.03146100697982027,
+    -0.003649844993984238
+   ],
+   "x2_qb_role": [
+    0.004686637294029781,
+    0.018107415030273636
+   ],
+   "x2_qb_pressure": [
+    0.025418257606690392,
+    0.03676842402935972
+   ]
+  }
+ },
+ "note": "p_home = unconditional P(home covers) at the market line. Ensemble re-combines the re-fitted members' probabilities with that season's stacking weights (its mu/SD are not re-fitted).",
+ "params": {
+  "game_id": "2026_16_ARI_NO",
+  "items": [
+   {
+    "type": "qb",
+    "team": "NO",
+    "qb_id": "00-0039376"
+   }
+  ],
+  "label": "NO starts Spencer Rattler instead of Tyler Shough",
+  "reason": "sources disagree: engine (as of lock)=Tyler Shough, depth chart=Tyler Shough, schedule listing=Spencer Rattler, last starter=Spencer Rattler"
+ },
+ "created_utc": "2026-12-22T14:20:29+00:00"
+}

@@ -1,0 +1,194 @@
+{
+ "game_id": "2026_16_ARI_NO",
+ "items": [
+  {
+   "type": "qb",
+   "team": "ARI",
+   "qb_id": "00-0039577"
+  }
+ ],
+ "line": 6.0,
+ "rows": [
+  {
+   "engine": "01_original_weighted",
+   "stored_mu": 6.083397256201071,
+   "stored_p_home": 0.4845617847694916,
+   "base_mu": 6.083397256201071,
+   "scen_mu": 6.021952852352116,
+   "base_sd": 12.890925359351794,
+   "scen_sd": 12.890925359351794,
+   "base_p_home": 0.4845617847694916,
+   "scen_p_home": 0.48453838854269377,
+   "base_p_push": 0.030939123414263858,
+   "scen_p_push": 0.03093972571524667
+  },
+  {
+   "engine": "02_optimised_weighted",
+   "stored_mu": 6.001263624869034,
+   "stored_p_home": 0.4845558310980488,
+   "base_mu": 6.001263624869034,
+   "scen_mu": 5.989300471690408,
+   "base_sd": 12.892146901037169,
+   "scen_sd": 12.892146901037169,
+   "base_p_home": 0.4845558310980488,
+   "scen_p_home": 0.48432624175608735,
+   "base_p_push": 0.030936840308992908,
+   "scen_p_push": 0.030936829808569988
+  },
+  {
+   "engine": "03_elo",
+   "stored_mu": 4.659870330778828,
+   "stored_p_home": 0.4817869320449049,
+   "base_mu": 4.659870330778828,
+   "scen_mu": 4.659870330778828,
+   "base_sd": 13.27885124158482,
+   "scen_sd": 13.27885124158482,
+   "base_p_home": 0.4817869320449049,
+   "scen_p_home": 0.4817869320449049,
+   "base_p_push": 0.029883832014195755,
+   "scen_p_push": 0.029883832014195755
+  },
+  {
+   "engine": "04_opp_adjusted_epa",
+   "stored_mu": 7.636303949430729,
+   "stored_p_home": 0.49035928769318143,
+   "base_mu": 7.636303949430729,
+   "scen_mu": 7.636303949430729,
+   "base_sd": 13.327396579967301,
+   "scen_sd": 13.327396579967301,
+   "base_p_home": 0.49035928769318143,
+   "scen_p_home": 0.49035928769318143,
+   "base_p_push": 0.029702367513099348,
+   "scen_p_push": 0.029702367513099348
+  },
+  {
+   "engine": "05_regularised_regression",
+   "stored_mu": 6.794562181520568,
+   "stored_p_home": 0.49703560128889906,
+   "base_mu": 6.794562181520568,
+   "scen_mu": 7.107797568230419,
+   "base_sd": 12.77229753248216,
+   "scen_sd": 12.77229753248216,
+   "base_p_home": 0.49703560128889906,
+   "scen_p_home": 0.5020359813076067,
+   "base_p_push": 0.03116665403168678,
+   "scen_p_push": 0.03110981228698262
+  },
+  {
+   "engine": "06_gradient_boosting",
+   "stored_mu": 5.284182451960184,
+   "stored_p_home": 0.4804047114459165,
+   "base_mu": 5.614369873937312,
+   "scen_mu": 5.614369873937312,
+   "base_sd": 14.253630715033886,
+   "scen_sd": 14.253630715033886,
+   "base_p_home": 0.4829933811900323,
+   "scen_p_home": 0.4829933811900323,
+   "base_p_push": 0.02797284397701727,
+   "scen_p_push": 0.02797284397701727
+  },
+  {
+   "engine": "07_random_forest",
+   "stored_mu": 6.5670414429304715,
+   "stored_p_home": 0.48777464498274253,
+   "base_mu": 6.699833872655792,
+   "scen_mu": 6.86579887989462,
+   "base_sd": 13.001989984466231,
+   "scen_sd": 13.002206885762527,
+   "base_p_home": 0.48850525513159015,
+   "scen_p_home": 0.4894233715034914,
+   "base_p_push": 0.03063122817177344,
+   "scen_p_push": 0.030607199929249262
+  },
+  {
+   "engine": "08_bayesian_hierarchical",
+   "stored_mu": 3.2557387938495053,
+   "stored_p_home": 0.4820448667567328,
+   "base_mu": 3.2557700648989427,
+   "scen_mu": 2.997577657183729,
+   "base_sd": 13.002672499854421,
+   "scen_sd": 12.99406738216314,
+   "base_p_home": 0.4820448991832438,
+   "scen_p_home": 0.4818205808025251,
+   "base_p_push": 0.02999873084656457,
+   "scen_p_push": 0.029886165338535275
+  },
+  {
+   "engine": "09_market_adjusted_margin",
+   "stored_mu": 6.429476493668768,
+   "stored_p_home": 0.5003142118657705,
+   "base_mu": 6.429476493668768,
+   "scen_mu": 6.614762453169047,
+   "base_sd": 12.758434050990992,
+   "scen_sd": 12.758434050990992,
+   "base_p_home": 0.5003142118657705,
+   "scen_p_home": 0.507190368597413,
+   "base_p_push": 0.031243206836787996,
+   "scen_p_push": 0.03122465350412129
+  },
+  {
+   "engine": "10_ensemble",
+   "stored_mu": 6.684682490811672,
+   "stored_p_home": 0.5012175809221191,
+   "base_p_home": 0.5012175809221191,
+   "scen_p_home": 0.5078533924181203,
+   "base_mu": null,
+   "scen_mu": null
+  }
+ ],
+ "diagnostics": {
+  "rebuild_vs_stored_max_abs_diff": 0.0,
+  "changed_features": {
+   "x_qb_epa": [
+    0.053871446275471475,
+    0.040087139952457475
+   ],
+   "x_qb_cpoe": [
+    10.594458126317999,
+    1.0248556324499618
+   ],
+   "x_qb_avail": [
+    0.03796561049773044,
+    0.02418130417471644
+   ],
+   "away_qb_db": [
+    45.0,
+    61.0
+   ],
+   "x_qb_weather": [
+    0.01376228143345554,
+    0.0021705865479326562
+   ],
+   "x2_qb_loc": [
+    -0.03146100697982027,
+    -0.030510160117637592
+   ],
+   "x2_qb_role": [
+    0.004686637294029781,
+    0.004686637294029784
+   ],
+   "x2_qb_after_loss": [
+    0.02373799511804153,
+    -0.014103340829674833
+   ],
+   "x2_qb_pressure": [
+    0.025418257606690392,
+    0.03319889466028436
+   ]
+  }
+ },
+ "note": "p_home = unconditional P(home covers) at the market line. Ensemble re-combines the re-fitted members' probabilities with that season's stacking weights (its mu/SD are not re-fitted).",
+ "params": {
+  "game_id": "2026_16_ARI_NO",
+  "items": [
+   {
+    "type": "qb",
+    "team": "ARI",
+    "qb_id": "00-0039577"
+   }
+  ],
+  "label": "ARI starts Kedon Slovis instead of Carson Beck",
+  "reason": "sources disagree: engine (as of lock)=Carson Beck, depth chart=Carson Beck, schedule listing=Kedon Slovis, last starter=Carson Beck"
+ },
+ "created_utc": "2026-12-22T14:20:34+00:00"
+}
