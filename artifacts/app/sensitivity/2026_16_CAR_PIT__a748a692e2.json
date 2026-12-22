@@ -89,10 +89,10 @@
   },
   {
    "engine": "07_random_forest",
-   "stored_mu": 0.11475277753366174,
+   "stored_mu": 0.11475277753366157,
    "stored_p_home": 0.5021071228503464,
-   "base_mu": -0.19024278189700844,
-   "scen_mu": -0.1124701384221219,
+   "base_mu": -0.19024278189700852,
+   "scen_mu": -0.11247013842212196,
    "base_sd": 13.017727029386513,
    "scen_sd": 13.018651794243876,
    "base_p_home": 0.5003613460323599,
@@ -102,16 +102,16 @@
   },
   {
    "engine": "08_bayesian_hierarchical",
-   "stored_mu": 1.0210494079475951,
-   "stored_p_home": 0.48965048799950484,
-   "base_mu": 1.0210350755026696,
-   "scen_mu": 1.456903218095787,
-   "base_sd": 12.912802027517854,
-   "scen_sd": 12.906922086052544,
-   "base_p_home": 0.48965047454925553,
-   "scen_p_home": 0.4902834245172907,
-   "base_p_push": 0.029426251388271374,
-   "scen_p_push": 0.029113815962470146
+   "stored_mu": 1.0210518647686735,
+   "stored_p_home": 0.4896504810984408,
+   "base_mu": 1.021037531993254,
+   "scen_mu": 1.4569032865152236,
+   "base_sd": 12.912801527896836,
+   "scen_sd": 12.90692161511087,
+   "base_p_home": 0.4896504676477575,
+   "scen_p_home": 0.49028341312342355,
+   "base_p_push": 0.029426250673637133,
+   "scen_p_push": 0.029113816844423546
   },
   {
    "engine": "09_market_adjusted_margin",
@@ -129,9 +129,9 @@
   {
    "engine": "10_ensemble",
    "stored_mu": -3.1881882020117938,
-   "stored_p_home": 0.47891669756405714,
-   "base_p_home": 0.47891669756405714,
-   "scen_p_home": 0.4715254691384834,
+   "stored_p_home": 0.4789166975447055,
+   "base_p_home": 0.4789166975447055,
+   "scen_p_home": 0.47152546911943044,
    "base_mu": null,
    "scen_mu": null
   }
@@ -176,8 +176,8 @@
     -0.029669633068740982
    ],
    "x2_qb_pressure": [
-    0.0030423511870150133,
-    -0.009939524508539521
+    0.003148758659496473,
+    -0.010004717743665056
    ]
   }
  },
@@ -194,5 +194,5 @@
   "label": "PIT starts Aaron Rodgers instead of Mason Rudolph",
   "reason": "sources disagree: engine (as of lock)=Mason Rudolph, depth chart=Mason Rudolph, schedule listing=Will Howard, last starter=Mason Rudolph"
  },
- "created_utc": "2026-12-22T14:20:38+00:00"
+ "created_utc": "2026-12-22T20:30:23+00:00"
 }

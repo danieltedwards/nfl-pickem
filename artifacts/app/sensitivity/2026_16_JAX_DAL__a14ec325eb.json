@@ -24,14 +24,14 @@
   },
   {
    "engine": "02_optimised_weighted",
-   "stored_mu": -3.4767586397984975,
-   "stored_p_home": 0.5004602834349064,
-   "base_mu": -3.4767586397984966,
-   "scen_mu": -3.4841362810847207,
+   "stored_mu": -3.4766650399433394,
+   "stored_p_home": 0.5004621371318493,
+   "base_mu": -3.4766650399433385,
+   "scen_mu": -3.484042681229562,
    "base_sd": 12.892146901037169,
    "scen_sd": 12.892146901037169,
-   "base_p_home": 0.5004602834349066,
-   "scen_p_home": 0.5003141730118663,
+   "base_p_home": 0.5004621371318493,
+   "scen_p_home": 0.5003160267096501,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
@@ -63,27 +63,27 @@
   },
   {
    "engine": "05_regularised_regression",
-   "stored_mu": -3.532230908487804,
-   "stored_p_home": 0.4994715350912667,
-   "base_mu": -3.5322309084878047,
-   "scen_mu": -3.3256910201251606,
+   "stored_mu": -3.5667675699713937,
+   "stored_p_home": 0.49890526590208856,
+   "base_mu": -3.5667675699713937,
+   "scen_mu": -3.3602276816087504,
    "base_sd": 12.77229753248216,
    "scen_sd": 12.77229753248216,
-   "base_p_home": 0.4994715350912667,
-   "scen_p_home": 0.50285797746771,
+   "base_p_home": 0.49890526590208856,
+   "scen_p_home": 0.5022917218037005,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
   {
    "engine": "06_gradient_boosting",
-   "stored_mu": -2.066723954381219,
-   "stored_p_home": 0.5115554065019005,
-   "base_mu": -2.0360955124973414,
-   "scen_mu": -2.740518708164226,
+   "stored_mu": -1.965592832936669,
+   "stored_p_home": 0.5123704274458956,
+   "base_mu": -1.7380000279621528,
+   "scen_mu": -2.442423223629037,
    "base_sd": 14.253630715033886,
    "scen_sd": 14.253630715033886,
-   "base_p_home": 0.5117929830500074,
-   "scen_p_home": 0.5061190905677108,
+   "base_p_home": 0.5141932120255895,
+   "scen_p_home": 0.5085204267233668,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
@@ -91,8 +91,8 @@
    "engine": "07_random_forest",
    "stored_mu": -4.303672666875258,
    "stored_p_home": 0.4954780607159683,
-   "base_mu": -4.136957544885578,
-   "scen_mu": -4.136957544885578,
+   "base_mu": -4.136957544885579,
+   "scen_mu": -4.136957544885579,
    "base_sd": 13.009998334482642,
    "scen_sd": 13.009998334482642,
    "base_p_home": 0.4964147221788199,
@@ -102,36 +102,36 @@
   },
   {
    "engine": "08_bayesian_hierarchical",
-   "stored_mu": -3.442292984014784,
-   "stored_p_home": 0.5000645725093428,
-   "base_mu": -3.44226341611821,
-   "scen_mu": -1.5422564136002732,
-   "base_sd": 12.903031930475201,
-   "scen_sd": 13.018938089059061,
-   "base_p_home": 0.5000646055849068,
-   "scen_p_home": 0.5021711422134064,
+   "stored_mu": -3.442298134747565,
+   "stored_p_home": 0.5000645665987958,
+   "base_mu": -3.4422686068973345,
+   "scen_mu": -1.542272098025831,
+   "base_sd": 12.903031451438196,
+   "scen_sd": 13.01893700972123,
+   "base_p_home": 0.5000645996294935,
+   "scen_p_home": 0.5021711199758121,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
   {
    "engine": "09_market_adjusted_margin",
-   "stored_mu": -3.5753264260438913,
-   "stored_p_home": 0.4971138464691381,
-   "base_mu": -3.5753264260438913,
-   "scen_mu": -3.578756408346746,
+   "stored_mu": -3.5931719634662205,
+   "stored_p_home": 0.4964301106171282,
+   "base_mu": -3.5931719634662205,
+   "scen_mu": -3.5966019457690757,
    "base_sd": 12.758434050990992,
    "scen_sd": 12.758434050990992,
-   "base_p_home": 0.4971138464691381,
-   "scen_p_home": 0.4969824288391167,
+   "base_p_home": 0.4964301106171282,
+   "scen_p_home": 0.4962986953548485,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
   {
    "engine": "10_ensemble",
-   "stored_mu": -3.545201348846246,
-   "stored_p_home": 0.49851831844189826,
-   "base_p_home": 0.49851831844189826,
-   "scen_p_home": 0.5013040332411239,
+   "stored_mu": -3.57471448952236,
+   "stored_p_home": 0.49779831027402294,
+   "base_p_home": 0.49779831027402294,
+   "scen_p_home": 0.5005840178712747,
    "base_mu": null,
    "scen_mu": null
   }
@@ -172,8 +172,8 @@
     -0.03464293812587253
    ],
    "x2_qb_pressure": [
-    0.02088845022808318,
-    0.006415993485173063
+    0.020849446369484048,
+    0.005914117758997958
    ]
   }
  },
@@ -190,5 +190,5 @@
   "label": "JAX starts Quinn Ewers instead of Trevor Lawrence",
   "reason": "sources disagree: engine (as of lock)=Trevor Lawrence, depth chart=Trevor Lawrence, schedule listing=Trevor Lawrence, last starter=Quinn Ewers"
  },
- "created_utc": "2026-12-22T14:20:48+00:00"
+ "created_utc": "2026-12-22T20:30:37+00:00"
 }
