@@ -1,0 +1,194 @@
+{
+ "game_id": "2026_16_CAR_PIT",
+ "items": [
+  {
+   "type": "qb",
+   "team": "PIT",
+   "qb_id": "00-0034771"
+  }
+ ],
+ "line": -3.0,
+ "rows": [
+  {
+   "engine": "01_original_weighted",
+   "stored_mu": -2.8886816822271637,
+   "stored_p_home": 0.48457253238855,
+   "base_mu": -2.8886816822271637,
+   "scen_mu": -2.9187060267033247,
+   "base_sd": 12.890925359351794,
+   "scen_sd": 12.890925359351794,
+   "base_p_home": 0.48457253238855,
+   "scen_p_home": 0.4845609780937908,
+   "base_p_push": 0.030938617565040627,
+   "scen_p_push": 0.0309391556442718
+  },
+  {
+   "engine": "02_optimised_weighted",
+   "stored_mu": -3.0187970062012655,
+   "stored_p_home": 0.4841708476254395,
+   "base_mu": -3.018797006201266,
+   "scen_mu": -3.027846031596304,
+   "base_sd": 12.892146901037169,
+   "scen_sd": 12.892146901037169,
+   "base_p_home": 0.4841708476254395,
+   "scen_p_home": 0.4839972001727538,
+   "base_p_push": 0.030936807590917326,
+   "scen_p_push": 0.030936768329532793
+  },
+  {
+   "engine": "03_elo",
+   "stored_mu": 3.522250862225675,
+   "stored_p_home": 0.5026559675721263,
+   "base_mu": 3.522250862225675,
+   "scen_mu": 3.522250862225675,
+   "base_sd": 13.27885124158482,
+   "scen_sd": 13.27885124158482,
+   "base_p_home": 0.5026559675721263,
+   "scen_p_home": 0.5026559675721263,
+   "base_p_push": 0.026624663217234446,
+   "scen_p_push": 0.026624663217234446
+  },
+  {
+   "engine": "04_opp_adjusted_epa",
+   "stored_mu": 2.8921752910187477,
+   "stored_p_home": 0.5052323784888818,
+   "base_mu": 2.8921752910187477,
+   "scen_mu": 2.8921752910187477,
+   "base_sd": 13.327396579967301,
+   "scen_sd": 13.327396579967301,
+   "base_p_home": 0.5052323784888818,
+   "scen_p_home": 0.5052323784888818,
+   "base_p_push": 0.027141816733237623,
+   "scen_p_push": 0.027141816733237623
+  },
+  {
+   "engine": "05_regularised_regression",
+   "stored_mu": -3.556018078337559,
+   "stored_p_home": 0.4755701029460602,
+   "base_mu": -3.55601807833756,
+   "scen_mu": -3.123534876853918,
+   "base_sd": 12.77229753248216,
+   "scen_sd": 12.77229753248216,
+   "base_p_home": 0.4755701029460602,
+   "scen_p_home": 0.4824249924479067,
+   "base_p_push": 0.031197429430000034,
+   "scen_p_push": 0.03122553011879048
+  },
+  {
+   "engine": "06_gradient_boosting",
+   "stored_mu": -2.8468128733994003,
+   "stored_p_home": 0.4871989332072935,
+   "base_mu": -2.1157003228547206,
+   "scen_mu": -1.3805658742498836,
+   "base_sd": 14.253630715033886,
+   "scen_sd": 14.253630715033886,
+   "base_p_home": 0.4929609821318713,
+   "scen_p_home": 0.4987810996074733,
+   "base_p_push": 0.027929299628267623,
+   "scen_p_push": 0.027803124725116535
+  },
+  {
+   "engine": "07_random_forest",
+   "stored_mu": 0.050965185745287966,
+   "stored_p_home": 0.501741335409276,
+   "base_mu": -0.4099198725642994,
+   "scen_mu": -0.19024278189700855,
+   "base_sd": 13.017191035553358,
+   "scen_sd": 13.017727029386513,
+   "base_p_home": 0.49910964162079974,
+   "scen_p_home": 0.5003613460323599,
+   "base_p_push": 0.03003953794525921,
+   "scen_p_push": 0.029933452372873814
+  },
+  {
+   "engine": "08_bayesian_hierarchical",
+   "stored_mu": 0.9449991906804632,
+   "stored_p_home": 0.48954210090664146,
+   "base_mu": 0.9449852973766117,
+   "scen_mu": 1.020990728704807,
+   "base_sd": 12.915122168139806,
+   "scen_sd": 12.912767264307957,
+   "base_p_home": 0.4895420879818848,
+   "scen_p_home": 0.48964983680203816,
+   "base_p_push": 0.029474930486054873,
+   "scen_p_push": 0.029426354348695227
+  },
+  {
+   "engine": "09_market_adjusted_margin",
+   "stored_mu": -4.091745189190502,
+   "stored_p_home": 0.4641744584714879,
+   "base_mu": -4.091745189190503,
+   "scen_mu": -3.676771644469325,
+   "base_sd": 12.758434050990992,
+   "scen_sd": 12.758434050990992,
+   "base_p_home": 0.46417445847148797,
+   "scen_p_home": 0.4718336103809399,
+   "base_p_push": 0.031146720951312656,
+   "scen_p_push": 0.031216977077670238
+  },
+  {
+   "engine": "10_ensemble",
+   "stored_mu": -3.7172320815779547,
+   "stored_p_home": 0.4704475092417996,
+   "base_p_home": 0.4704475092417996,
+   "scen_p_home": 0.4789774276655849,
+   "base_mu": null,
+   "scen_mu": null
+  }
+ ],
+ "diagnostics": {
+  "rebuild_vs_stored_max_abs_diff": 0.0,
+  "changed_features": {
+   "x_qb_epa": [
+    -0.02752591261026379,
+    -0.02346808385330216
+   ],
+   "x_qb_cpoe": [
+    -1.269978358617065,
+    0.23913390863050554
+   ],
+   "x_qb_avail": [
+    -0.027327677269426587,
+    -0.023269848512464955
+   ],
+   "home_qb_db": [
+    0.0,
+    937.0
+   ],
+   "x_qb_after_res_cr": [
+    0.07357165304764751,
+    0.037496220093526544
+   ],
+   "x_qb_weather": [
+    0.0002456071269565452,
+    -0.01694106280285108
+   ],
+   "x2_qb_loc": [
+    0.018271339122874417,
+    0.06279812368561508
+   ],
+   "x2_qb_role": [
+    -0.0025998331026871853,
+    -0.006719226710377659
+   ],
+   "x2_qb_pressure": [
+    0.0019862828243606967,
+    0.003144868071925211
+   ]
+  }
+ },
+ "note": "p_home = unconditional P(home covers) at the market line. Ensemble re-combines the re-fitted members' probabilities with that season's stacking weights (its mu/SD are not re-fitted).",
+ "params": {
+  "game_id": "2026_16_CAR_PIT",
+  "items": [
+   {
+    "type": "qb",
+    "team": "PIT",
+    "qb_id": "00-0034771"
+   }
+  ],
+  "label": "PIT starts Mason Rudolph instead of Will Howard",
+  "reason": "sources disagree: engine (as of lock)=Will Howard, depth chart=Will Howard, schedule listing=Will Howard, last starter=Mason Rudolph"
+ },
+ "created_utc": "2026-12-24T23:31:21+00:00"
+}

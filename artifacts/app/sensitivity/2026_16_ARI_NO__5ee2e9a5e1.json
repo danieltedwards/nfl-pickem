@@ -11,27 +11,27 @@
  "rows": [
   {
    "engine": "01_original_weighted",
-   "stored_mu": 6.580721108580228,
-   "stored_p_home": 0.5000313092761863,
-   "base_mu": 6.580721108580228,
-   "scen_mu": 6.457897020499277,
+   "stored_mu": 6.580729046772667,
+   "stored_p_home": 0.5000313123551711,
+   "base_mu": 6.580729046772667,
+   "scen_mu": 6.457904958691715,
    "base_sd": 12.890925359351794,
    "scen_sd": 12.890925359351794,
-   "base_p_home": 0.5000313092761863,
-   "scen_p_home": 0.49998366952786083,
+   "base_p_home": 0.5000313123551711,
+   "scen_p_home": 0.4999836726068455,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
   {
    "engine": "02_optimised_weighted",
-   "stored_mu": 6.50156957321641,
-   "stored_p_home": 0.5000310846158861,
-   "base_mu": 6.501569573216411,
-   "scen_mu": 6.509915358922355,
+   "stored_mu": 6.501569770122546,
+   "stored_p_home": 0.500031088515514,
+   "base_mu": 6.501569770122546,
+   "scen_mu": 6.509915555828491,
    "base_sd": 12.892146901037169,
    "scen_sd": 12.892146901037169,
-   "base_p_home": 0.5000310846158861,
-   "scen_p_home": 0.5001963687356551,
+   "base_p_home": 0.500031088515514,
+   "scen_p_home": 0.5001963726352825,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
@@ -50,27 +50,27 @@
   },
   {
    "engine": "04_opp_adjusted_epa",
-   "stored_mu": 7.636303949430729,
-   "stored_p_home": 0.5037291618474337,
-   "base_mu": 7.636303949430729,
-   "scen_mu": 7.636303949430729,
+   "stored_mu": 7.637208897685909,
+   "stored_p_home": 0.503732133905788,
+   "base_mu": 7.637208897685909,
+   "scen_mu": 7.637208897685909,
    "base_sd": 13.327396579967301,
    "scen_sd": 13.327396579967301,
-   "base_p_home": 0.5037291618474337,
-   "scen_p_home": 0.5037291618474337,
+   "base_p_home": 0.503732133905788,
+   "scen_p_home": 0.503732133905788,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
   {
    "engine": "05_regularised_regression",
-   "stored_mu": 7.267578027707527,
-   "stored_p_home": 0.5125827219212947,
-   "base_mu": 7.267578027707527,
-   "scen_mu": 7.230011939433155,
+   "stored_mu": 7.267558559469055,
+   "stored_p_home": 0.5125823742711155,
+   "base_mu": 7.267558559469055,
+   "scen_mu": 7.229992471194683,
    "base_sd": 12.77229753248216,
    "scen_sd": 12.77229753248216,
-   "base_p_home": 0.5125827219212947,
-   "scen_p_home": 0.5119671513316503,
+   "base_p_home": 0.5125823742711155,
+   "scen_p_home": 0.5119668050625674,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
@@ -89,10 +89,10 @@
   },
   {
    "engine": "07_random_forest",
-   "stored_mu": 7.681162790727356,
+   "stored_mu": 7.681162790727353,
    "stored_p_home": 0.5066527943589203,
-   "base_mu": 7.925394273038497,
-   "scen_mu": 7.069944556649111,
+   "base_mu": 7.925394273038496,
+   "scen_mu": 7.069944556649113,
    "base_sd": 12.996203487638784,
    "scen_sd": 13.011555873263326,
    "base_p_home": 0.5080311579330794,
@@ -102,36 +102,36 @@
   },
   {
    "engine": "08_bayesian_hierarchical",
-   "stored_mu": 3.2557381198260056,
-   "stored_p_home": 0.4963976518016449,
-   "base_mu": 3.2557685798835383,
-   "scen_mu": 1.883791891462817,
-   "base_sd": 13.002671410917417,
-   "scen_sd": 13.008836109283555,
-   "base_p_home": 0.49639768677969326,
-   "scen_p_home": 0.49487679792917255,
+   "stored_mu": 3.25652658820408,
+   "stored_p_home": 0.4963989556895933,
+   "base_mu": 3.256556964677822,
+   "scen_mu": 1.8845990122841727,
+   "base_sd": 13.002611020817673,
+   "scen_sd": 13.008776342105676,
+   "base_p_home": 0.496398990571886,
+   "scen_p_home": 0.49487830320682474,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
   {
    "engine": "09_market_adjusted_margin",
-   "stored_mu": 6.933169188344136,
-   "stored_p_home": 0.5165910922505466,
-   "base_mu": 6.933169188344136,
-   "scen_mu": 6.9899192797403655,
+   "stored_mu": 7.366314110935397,
+   "stored_p_home": 0.5165905826381868,
+   "base_mu": 7.366314110935397,
+   "scen_mu": 7.479814293727854,
    "base_sd": 12.758434050990992,
    "scen_sd": 12.758434050990992,
-   "base_p_home": 0.5165910922505466,
-   "scen_p_home": 0.5187627911266541,
+   "base_p_home": 0.5165905826381868,
+   "scen_p_home": 0.5187622757450958,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
   {
    "engine": "10_ensemble",
-   "stored_mu": 7.16693113558809,
-   "stored_p_home": 0.5165008737885434,
-   "base_p_home": 0.5165008737885434,
-   "scen_p_home": 0.5167685015343473,
+   "stored_mu": 7.2972766332263355,
+   "stored_p_home": 0.5164993332215242,
+   "base_p_home": 0.5164993332215242,
+   "scen_p_home": 0.5167667994458136,
    "base_mu": null,
    "scen_mu": null
   }
@@ -176,8 +176,8 @@
     0.018107415030273636
    ],
    "x2_qb_pressure": [
-    0.02482711971520557,
-    0.03621479867026957
+    0.024798249150326468,
+    0.03618415667843135
    ]
   }
  },
@@ -194,5 +194,5 @@
   "label": "NO starts Spencer Rattler instead of Tyler Shough",
   "reason": "sources disagree: engine (as of lock)=Tyler Shough, depth chart=Tyler Shough, schedule listing=Spencer Rattler, last starter=Spencer Rattler"
  },
- "created_utc": "2026-12-22T20:30:13+00:00"
+ "created_utc": "2026-12-24T23:31:13+00:00"
 }

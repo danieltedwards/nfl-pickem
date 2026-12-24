@@ -11,27 +11,27 @@
  "rows": [
   {
    "engine": "01_original_weighted",
-   "stored_mu": 6.580721108580228,
-   "stored_p_home": 0.5000313092761863,
-   "base_mu": 6.580721108580228,
-   "scen_mu": 6.519276704731273,
+   "stored_mu": 6.580729046772667,
+   "stored_p_home": 0.5000313123551711,
+   "base_mu": 6.580729046772667,
+   "scen_mu": 6.519284642923712,
    "base_sd": 12.890925359351794,
    "scen_sd": 12.890925359351794,
-   "base_p_home": 0.5000313092761863,
-   "scen_p_home": 0.5000074768506497,
+   "base_p_home": 0.5000313123551711,
+   "scen_p_home": 0.5000074799296345,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
   {
    "engine": "02_optimised_weighted",
-   "stored_mu": 6.50156957321641,
-   "stored_p_home": 0.5000310846158861,
-   "base_mu": 6.501569573216411,
-   "scen_mu": 6.489606420037784,
+   "stored_mu": 6.501569770122546,
+   "stored_p_home": 0.500031088515514,
+   "base_mu": 6.501569770122546,
+   "scen_mu": 6.48960661694392,
    "base_sd": 12.892146901037169,
    "scen_sd": 12.892146901037169,
-   "base_p_home": 0.5000310846158861,
-   "scen_p_home": 0.4997941603363301,
+   "base_p_home": 0.500031088515514,
+   "scen_p_home": 0.4997941642359574,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
@@ -50,27 +50,27 @@
   },
   {
    "engine": "04_opp_adjusted_epa",
-   "stored_mu": 7.636303949430729,
-   "stored_p_home": 0.5037291618474337,
-   "base_mu": 7.636303949430729,
-   "scen_mu": 7.636303949430729,
+   "stored_mu": 7.637208897685909,
+   "stored_p_home": 0.503732133905788,
+   "base_mu": 7.637208897685909,
+   "scen_mu": 7.637208897685909,
    "base_sd": 13.327396579967301,
    "scen_sd": 13.327396579967301,
-   "base_p_home": 0.5037291618474337,
-   "scen_p_home": 0.5037291618474337,
+   "base_p_home": 0.503732133905788,
+   "scen_p_home": 0.503732133905788,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
   {
    "engine": "05_regularised_regression",
-   "stored_mu": 7.267578027707527,
-   "stored_p_home": 0.5125827219212947,
-   "base_mu": 7.267578027707527,
-   "scen_mu": 7.580813414417378,
+   "stored_mu": 7.267558559469055,
+   "stored_p_home": 0.5125823742711155,
+   "base_mu": 7.267558559469055,
+   "scen_mu": 7.580793946178908,
    "base_sd": 12.77229753248216,
    "scen_sd": 12.77229753248216,
-   "base_p_home": 0.5125827219212947,
-   "scen_p_home": 0.5177138392482059,
+   "base_p_home": 0.5125823742711155,
+   "scen_p_home": 0.5177134801310557,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
@@ -89,9 +89,9 @@
   },
   {
    "engine": "07_random_forest",
-   "stored_mu": 7.681162790727356,
+   "stored_mu": 7.681162790727353,
    "stored_p_home": 0.5066527943589203,
-   "base_mu": 7.925394273038499,
+   "base_mu": 7.925394273038496,
    "scen_mu": 8.057413360038936,
    "base_sd": 12.996203487638784,
    "scen_sd": 12.995318567369942,
@@ -102,36 +102,36 @@
   },
   {
    "engine": "08_bayesian_hierarchical",
-   "stored_mu": 3.2557381198260056,
-   "stored_p_home": 0.4963976518016449,
-   "base_mu": 3.255769389796205,
-   "scen_mu": 2.9975783994245875,
-   "base_sd": 13.002672004801624,
-   "scen_sd": 12.994066931692153,
-   "base_p_home": 0.4963976878434952,
-   "scen_p_home": 0.4961084348860817,
+   "stored_mu": 3.25652658820408,
+   "stored_p_home": 0.4963989556895933,
+   "base_mu": 3.256557776758598,
+   "scen_mu": 2.9983703125371663,
+   "base_sd": 13.002611614382824,
+   "scen_sd": 12.994006524393592,
+   "base_p_home": 0.49639899163784096,
+   "scen_p_home": 0.4961097775590188,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
   {
    "engine": "09_market_adjusted_margin",
-   "stored_mu": 6.933169188344136,
-   "stored_p_home": 0.5165910922505466,
-   "base_mu": 6.933169188344136,
-   "scen_mu": 7.118455147844415,
+   "stored_mu": 7.366314110935397,
+   "stored_p_home": 0.5165905826381868,
+   "base_mu": 7.366314110935397,
+   "scen_mu": 7.736886029935955,
    "base_sd": 12.758434050990992,
    "scen_sd": 12.758434050990992,
-   "base_p_home": 0.5165910922505466,
-   "scen_p_home": 0.5236788231138013,
+   "base_p_home": 0.5165905826381868,
+   "scen_p_home": 0.5236782947523991,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
   {
    "engine": "10_ensemble",
-   "stored_mu": 7.16693113558809,
-   "stored_p_home": 0.5165008737885434,
-   "base_p_home": 0.5165008737885434,
-   "scen_p_home": 0.5233435984622075,
+   "stored_mu": 7.2972766332263355,
+   "stored_p_home": 0.5164993332215242,
+   "base_p_home": 0.5164993332215242,
+   "scen_p_home": 0.5233415849453823,
    "base_mu": null,
    "scen_mu": null
   }
@@ -172,8 +172,8 @@
     -0.014103340829674833
    ],
    "x2_qb_pressure": [
-    0.02482711971520557,
-    0.03275324988093578
+    0.024798249150326468,
+    0.03273179136013424
    ]
   }
  },
@@ -190,5 +190,5 @@
   "label": "ARI starts Kedon Slovis instead of Carson Beck",
   "reason": "sources disagree: engine (as of lock)=Carson Beck, depth chart=Carson Beck, schedule listing=Kedon Slovis, last starter=Carson Beck"
  },
- "created_utc": "2026-12-22T20:30:18+00:00"
+ "created_utc": "2026-12-24T23:31:17+00:00"
 }
