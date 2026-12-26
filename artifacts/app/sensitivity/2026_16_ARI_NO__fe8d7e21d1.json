@@ -24,14 +24,14 @@
   },
   {
    "engine": "02_optimised_weighted",
-   "stored_mu": 6.501569770122546,
-   "stored_p_home": 0.500031088515514,
-   "base_mu": 6.501569770122546,
-   "scen_mu": 6.48960661694392,
+   "stored_mu": 6.501796258051934,
+   "stored_p_home": 0.5000355739961478,
+   "base_mu": 6.501796258051934,
+   "scen_mu": 6.489833104873308,
    "base_sd": 12.892146901037169,
    "scen_sd": 12.892146901037169,
-   "base_p_home": 0.500031088515514,
-   "scen_p_home": 0.4997941642359574,
+   "base_p_home": 0.5000355739961478,
+   "scen_p_home": 0.49979864971586746,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
@@ -63,14 +63,14 @@
   },
   {
    "engine": "05_regularised_regression",
-   "stored_mu": 7.267558559469055,
-   "stored_p_home": 0.5125823742711155,
-   "base_mu": 7.267558559469055,
-   "scen_mu": 7.580793946178908,
+   "stored_mu": 7.233021897985466,
+   "stored_p_home": 0.5120164475306034,
+   "base_mu": 7.233021897985465,
+   "scen_mu": 7.546257284695317,
    "base_sd": 12.77229753248216,
    "scen_sd": 12.77229753248216,
-   "base_p_home": 0.5125823742711155,
-   "scen_p_home": 0.5177134801310557,
+   "base_p_home": 0.5120164475306033,
+   "scen_p_home": 0.5171478989360038,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
@@ -89,49 +89,49 @@
   },
   {
    "engine": "07_random_forest",
-   "stored_mu": 7.681162790727353,
-   "stored_p_home": 0.5066527943589203,
-   "base_mu": 7.925394273038496,
-   "scen_mu": 8.057413360038936,
+   "stored_mu": 7.666840060232506,
+   "stored_p_home": 0.5065721322025423,
+   "base_mu": 7.899109812680473,
+   "scen_mu": 8.031128899680914,
    "base_sd": 12.996203487638784,
    "scen_sd": 12.995318567369942,
-   "base_p_home": 0.5080311579330794,
-   "scen_p_home": 0.5087754496738066,
+   "base_p_home": 0.5078830870838598,
+   "scen_p_home": 0.5086273760876131,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
   {
    "engine": "08_bayesian_hierarchical",
-   "stored_mu": 3.25652658820408,
-   "stored_p_home": 0.4963989556895933,
-   "base_mu": 3.256557776758598,
-   "scen_mu": 2.9983703125371663,
-   "base_sd": 13.002611614382824,
-   "scen_sd": 12.994006524393592,
-   "base_p_home": 0.49639899163784096,
-   "scen_p_home": 0.4961097775590188,
+   "stored_mu": 3.2556864548887274,
+   "stored_p_home": 0.4963975807324081,
+   "base_mu": 3.2557175455336376,
+   "scen_mu": 2.9975293345122314,
+   "base_sd": 13.002673950142045,
+   "scen_sd": 12.994068947068621,
+   "base_p_home": 0.49639761657919007,
+   "scen_p_home": 0.4961083655936205,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
   {
    "engine": "09_market_adjusted_margin",
-   "stored_mu": 7.366314110935397,
-   "stored_p_home": 0.5165905826381868,
-   "base_mu": 7.366314110935397,
-   "scen_mu": 7.736886029935955,
+   "stored_mu": 7.3306230360907385,
+   "stored_p_home": 0.5159075422937266,
+   "base_mu": 7.3306230360907385,
+   "scen_mu": 7.701194955091297,
    "base_sd": 12.758434050990992,
    "scen_sd": 12.758434050990992,
-   "base_p_home": 0.5165905826381868,
-   "scen_p_home": 0.5236782947523991,
+   "base_p_home": 0.5159075422937266,
+   "scen_p_home": 0.5229960218384933,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
   {
    "engine": "10_ensemble",
-   "stored_mu": 7.2972766332263355,
-   "stored_p_home": 0.5164993332215242,
-   "base_p_home": 0.5164993332215242,
-   "scen_p_home": 0.5233415849453823,
+   "stored_mu": 7.262392579207328,
+   "stored_p_home": 0.5157801107574237,
+   "base_p_home": 0.5157801107574237,
+   "scen_p_home": 0.5226231334232312,
    "base_mu": null,
    "scen_mu": null
   }
@@ -158,6 +158,10 @@
    "x_qb_weather": [
     0.01376228143345554,
     0.0021705865479326562
+   ],
+   "late_away_qb_listed_out": [
+    0.0,
+    1.0
    ],
    "x2_qb_loc": [
     -0.03146100697982027,
@@ -190,5 +194,5 @@
   "label": "ARI starts Kedon Slovis instead of Carson Beck",
   "reason": "sources disagree: engine (as of lock)=Carson Beck, depth chart=Carson Beck, schedule listing=Kedon Slovis, last starter=Carson Beck"
  },
- "created_utc": "2026-12-24T23:31:17+00:00"
+ "created_utc": "2026-12-26T20:59:22+00:00"
 }

@@ -89,10 +89,10 @@
   },
   {
    "engine": "07_random_forest",
-   "stored_mu": -3.873975509001278,
+   "stored_mu": -3.8739755090012795,
    "stored_p_home": 0.5035206964411914,
    "base_mu": -4.0149724634122705,
-   "scen_mu": -4.124258346900953,
+   "scen_mu": -4.1242583469009535,
    "base_sd": 13.014740144190608,
    "scen_sd": 13.015235404275293,
    "base_p_home": 0.5027291260451787,
@@ -102,14 +102,14 @@
   },
   {
    "engine": "08_bayesian_hierarchical",
-   "stored_mu": -0.5423143902209955,
-   "stored_p_home": 0.5043496941761697,
-   "base_mu": -0.5422699249200646,
-   "scen_mu": -1.842708141159903,
-   "base_sd": 13.134924546277343,
-   "scen_sd": 13.060666463033927,
-   "base_p_home": 0.5043497439801965,
-   "scen_p_home": 0.5029371422863715,
+   "stored_mu": -0.5420987020852539,
+   "stored_p_home": 0.5043504779620461,
+   "base_mu": -0.5420543093542278,
+   "scen_mu": -1.8424962803822635,
+   "base_sd": 13.134949195900695,
+   "scen_sd": 13.060694926031784,
+   "base_p_home": 0.504350527695067,
+   "scen_p_home": 0.5029377447772577,
    "base_p_push": 0.0,
    "scen_p_push": 0.0
   },
@@ -194,5 +194,5 @@
   "label": "MIA starts Kyle McCord instead of Malik Willis",
   "reason": "sources disagree: engine (as of lock)=Malik Willis, depth chart=Malik Willis, schedule listing=Kyle McCord, last starter=Malik Willis"
  },
- "created_utc": "2026-12-24T23:31:25+00:00"
+ "created_utc": "2026-12-26T20:59:35+00:00"
 }

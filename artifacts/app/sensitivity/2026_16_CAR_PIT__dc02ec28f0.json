@@ -89,10 +89,10 @@
   },
   {
    "engine": "07_random_forest",
-   "stored_mu": 0.050965185745287966,
+   "stored_mu": 0.05096518574528795,
    "stored_p_home": 0.501741335409276,
-   "base_mu": -0.4099198725642994,
-   "scen_mu": -0.19024278189700855,
+   "base_mu": -0.40991987256429924,
+   "scen_mu": -0.1902427818970085,
    "base_sd": 13.017191035553358,
    "scen_sd": 13.017727029386513,
    "base_p_home": 0.49910964162079974,
@@ -102,16 +102,16 @@
   },
   {
    "engine": "08_bayesian_hierarchical",
-   "stored_mu": 0.9449991906804632,
-   "stored_p_home": 0.48954210090664146,
-   "base_mu": 0.9449852973766117,
-   "scen_mu": 1.020990728704807,
-   "base_sd": 12.915122168139806,
-   "scen_sd": 12.912767264307957,
-   "base_p_home": 0.4895420879818848,
-   "scen_p_home": 0.48964983680203816,
-   "base_p_push": 0.029474930486054873,
-   "scen_p_push": 0.029426354348695227
+   "stored_mu": 0.9450563689107647,
+   "stored_p_home": 0.48954275224254173,
+   "base_mu": 0.9450424604760774,
+   "scen_mu": 1.0210481110210194,
+   "base_sd": 12.91515485389606,
+   "scen_sd": 12.912800010905663,
+   "base_p_home": 0.4895427392901709,
+   "scen_p_home": 0.48965049909843994,
+   "base_p_push": 0.02947482305191762,
+   "scen_p_push": 0.02942624629054963
   },
   {
    "engine": "09_market_adjusted_margin",
@@ -129,9 +129,9 @@
   {
    "engine": "10_ensemble",
    "stored_mu": -3.7172320815779547,
-   "stored_p_home": 0.4704475092417996,
-   "base_p_home": 0.4704475092417996,
-   "scen_p_home": 0.4789774276655849,
+   "stored_p_home": 0.47044751396978857,
+   "base_p_home": 0.47044751396978857,
+   "scen_p_home": 0.47897743247929936,
    "base_mu": null,
    "scen_mu": null
   }
@@ -163,6 +163,10 @@
     0.0002456071269565452,
     -0.01694106280285108
    ],
+   "late_home_qb_listed_out": [
+    0.0,
+    1.0
+   ],
    "x2_qb_loc": [
     0.018271339122874417,
     0.06279812368561508
@@ -190,5 +194,5 @@
   "label": "PIT starts Mason Rudolph instead of Will Howard",
   "reason": "sources disagree: engine (as of lock)=Will Howard, depth chart=Will Howard, schedule listing=Will Howard, last starter=Mason Rudolph"
  },
- "created_utc": "2026-12-24T23:31:21+00:00"
+ "created_utc": "2026-12-26T20:59:29+00:00"
 }
