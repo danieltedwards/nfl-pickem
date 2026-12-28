@@ -29,8 +29,63 @@ function setContestLines(s, w, lines) {
 
 async function getJSON(u) { const r = await fetch(u, { cache: "no-cache" }); if (!r.ok) throw new Error(u + ": " + r.status); return r.json(); }
 async function pred(id) {
-  if (!PRED.has(id)) PRED.set(id, getJSON(`data/pred/${id.replace(":", "__")}.json`).then(G.predRows));
+  if (!PRED.has(id)) PRED.set(id, getJSON(`data/pred/${id.replace(":", "__")}.json`).then(G.predRows).then(applyLive));
   return PRED.get(id);
+}
+
+// ----------------------------------------------------------------------------- live final scores
+// The published data only changes when the refresh workflow runs. Final scores are read straight from the
+// nflverse schedule file (the same source the pipeline uses) each time the page is open, and every 5 minutes.
+const SCORES_URL = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv";
+const LIVE = new Map();             // game_id -> home margin, for games final in nflverse but not yet in the build
+let LIVE_AT = null, LIVE_ERR = null;
+function parseCsv(text) {
+  const rows = []; let row = [], f = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
+    else if (c === '"') q = true;
+    else if (c === ",") { row.push(f); f = ""; }
+    else if (c === "\n") { row.push(f); rows.push(row); row = []; f = ""; }
+    else if (c !== "\r") f += c;
+  }
+  if (f || row.length) { row.push(f); rows.push(row); }
+  return rows;
+}
+function applyLive(rows) {
+  for (const r of rows) if (!G.isNum(r.margin) && LIVE.has(r.game_id)) { r.margin = LIVE.get(r.game_id); r.cm = r.margin - r.line; r.live = true; }
+  return rows;
+}
+async function refreshScores() {
+  try {
+    const r = await fetch(SCORES_URL + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-cache" });
+    if (!r.ok) throw new Error("scores feed " + r.status);
+    const rows = parseCsv(await r.text()), h = rows[0], ix = k => h.indexOf(k);
+    const [iG, iH, iA] = [ix("game_id"), ix("home_score"), ix("away_score")];
+    let added = 0;
+    for (const x of rows.slice(1)) {
+      const g = GIDX.get(x[iG]);
+      if (!g || G.isNum(g.home_score) || x[iH] === "" || x[iA] === "" || x[iH] === "NA" || x[iA] === "NA") continue;
+      const hs = +x[iH], as = +x[iA];
+      if (!Number.isFinite(hs) || !Number.isFinite(as)) continue;
+      LIVE.set(x[iG], hs - as); g.home_score = hs; g.away_score = as; g.live = true; added++;
+    }
+    LIVE_AT = new Date(); LIVE_ERR = null;
+    const sn = $("#scoresnote"); if (sn) sn.innerHTML = scoresNote();
+    if (added) for (const p of PRED.values()) await p.then(applyLive);
+    return added;
+  } catch (e) { LIVE_ERR = e.message; const sn = $("#scoresnote"); if (sn) sn.innerHTML = scoresNote(); return 0; }
+}
+function liveResult(x) {
+  if (x.result) return x.result;
+  const g = game(x.game_id);
+  if (!g || !G.isNum(g.home_score)) return "";
+  const m = (x.pick_side === "home" ? 1 : -1) * (g.home_score - g.away_score) + x.pick_spread;
+  return m > 0 ? "W" : m < 0 ? "L" : "P";
+}
+function scoresNote() {
+  return LIVE_ERR ? `Live scores unavailable (${esc(LIVE_ERR)}); results appear after the next data refresh.`
+    : LIVE_AT ? `Final scores checked ${LIVE_AT.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })} (nflverse; usually posted within an hour of the final whistle).` : "";
 }
 async function weekDetail(s, w) {
   const k = wkKey(s, w);
@@ -184,7 +239,7 @@ PAGES.command = async () => {
   const nLines = Object.keys(lines).length;
   return [`Command Center · ${season} Week ${week}`, `
   <div>
-    ${card("This week's picks · " + esc(m.name), picks.length ? table(["#", "Pick", "Line", "Kickoff", "P(win)", "P(push)", "Edge", "Engines"], picks.map(p => `<tr><td>${p.rank}</td><td><b>${esc(p.pick_team)} ${spr(p.pick_spread)}</b></td><td class="num">${spr(p.home_spread_used)} <span class="mut">${p.line_source}</span></td><td class="mut">${fmtKick(p.kickoff)}${p.started ? " · started" : ""}</td><td class="num">${pct(p.p_win)}</td><td class="num">${pct(p.p_push)}</td><td class="num">${pct(p.edge)}</td><td class="num">${cons[p.game_id + "|" + p.pick_side] || 0}/10</td></tr>`))
+    ${card("This week's picks · " + esc(m.name), picks.length ? table(["#", "Pick", "Line", "Kickoff", "P(win)", "P(push)", "Edge", "Engines", "Result"], picks.map(p => `<tr><td>${p.rank}</td><td><b>${esc(p.pick_team)} ${spr(p.pick_spread)}</b></td><td class="num">${spr(p.home_spread_used)} <span class="mut">${p.line_source}</span></td><td class="mut">${fmtKick(p.kickoff)}${p.started ? " · started" : ""}</td><td class="num">${pct(p.p_win)}</td><td class="num">${pct(p.p_push)}</td><td class="num">${pct(p.edge)}</td><td class="num">${cons[p.game_id + "|" + p.pick_side] || 0}/10</td><td>${resPill(p.result)}</td></tr>`))
       + `<div class="grid g3" style="margin-top:10px">${KPI(sm.expected_wins.toFixed(2), "expected wins")}${KPI(pct(sm.p_perfect), "P(perfect)")}${KPI(pct(sm.p_at_least_majority), "P(majority)")}</div>
       <p class="mut">${nLines ? `Priced at your ${nLines} contest spread(s).` : "Priced at the market line — enter your contest spreads on the <a href='#/board'>board</a>."} <a href="#/pickem">Customise in the Pick'em Builder →</a></p>`
       : "<p class='mut'>No predictions for this week yet.</p>")}
@@ -496,7 +551,7 @@ PAGES.tracker = async p => {
   ${mid === "v1:retro_50_20" ? '<p class="alert">IN-SAMPLE: this configuration was tuned on 2026 W1–14 outcomes; its validation record is not a prediction.</p>' : ""}</div>
   <div class="grid g3" style="margin-top:14px">${per("historical")}${per("validation")}
   <div class="card"><h2>${esc(pro ? pro.label : "Prospective")}</h2>${pro && (pro.W + pro.L + pro.P) ? `<div class="kpi">${esc(pro.record)}</div><div class="mut">${pct(pro.pct)}</div>` : `<p class="mut">${esc((pro && pro.note) || "No graded prospective picks yet.")} ${pro && pro.pending ? pro.pending + " pending." : ""}</p>`}
-  ${pro && pro.picks && pro.picks.length ? table(["Week", "#", "Pick", "P(cover)", "Result"], pro.picks.map(x => `<tr><td>${x.season} W${x.week}</td><td>${x.rank}</td><td><b>${esc(x.pick_team)} ${spr(x.pick_spread)}</b></td><td class="num">${pct(x.p_cover)}</td><td>${resPill(x.result)}</td></tr>`)) : ""}
+  ${pro && pro.picks && pro.picks.length ? table(["Week", "#", "Pick", "P(cover)", "Result"], pro.picks.map(x => `<tr><td>${x.season} W${x.week}</td><td>${x.rank}</td><td><b>${esc(x.pick_team)} ${spr(x.pick_spread)}</b></td><td class="num">${pct(x.p_cover)}</td><td>${resPill(liveResult(x))}</td></tr>`)) : ""}
   <p class="mut">Official pre-kickoff versions only (top 5). Never mixed with the periods to the left.</p></div></div>
   ${card("Cumulative wins − losses, week by week (historical + validation)", cumulative(series))}`];
 };
@@ -574,7 +629,10 @@ async function render() {
     stadium: GAMES.stadium[i], roof: GAMES.roof[i], div: GAMES.div[i], spread_line: GAMES.spread_line[i] ?? NaN, total: GAMES.total[i] ?? NaN,
     home_score: GAMES.home_score[i] ?? NaN, away_score: GAMES.away_score[i] ?? NaN }]));
   $("#foot").innerHTML = `Sources: nflverse (schedules, consensus lines, play-by-play, injuries, depth charts, snap counts) · predictions: walk-forward out-of-sample engines · contest spreads: entered by you (stored in this browser) · weather: Open-Meteo.
-   Built ${fmtKick(META.generated_utc)} · <a href="#/data">Data Center</a> lists every source, timestamp and checksum. Not betting advice: no engine has demonstrated a reliable edge.`;
+   Built ${fmtKick(META.generated_utc)} · <a href="#/data">Data Center</a> lists every source, timestamp and checksum. Not betting advice: no engine has demonstrated a reliable edge. <span id="scoresnote"></span>`;
   window.addEventListener("hashchange", render);
+  await Promise.race([refreshScores(), new Promise(r => setTimeout(r, 4000))]);
   render();
+  setInterval(async () => { if (document.visibilityState === "visible" && await refreshScores()) render(); }, 5 * 60 * 1000);
+  document.addEventListener("visibilitychange", async () => { if (document.visibilityState === "visible" && (!LIVE_AT || Date.now() - LIVE_AT > 60000) && await refreshScores()) render(); });
 })();
