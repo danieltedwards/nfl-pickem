@@ -1,0 +1,178 @@
+{
+ "game_id": "2026_17_PIT_TEN",
+ "items": [
+  {
+   "type": "qb",
+   "team": "PIT",
+   "qb_id": "00-0040203"
+  }
+ ],
+ "line": -1.5,
+ "rows": [
+  {
+   "engine": "01_original_weighted",
+   "stored_mu": -1.622493259924877,
+   "stored_p_home": 0.4999524653499002,
+   "base_mu": -1.622493259924877,
+   "scen_mu": -1.4884116721010583,
+   "base_sd": 12.884628297311346,
+   "scen_sd": 12.884628297311346,
+   "base_p_home": 0.4999524653499002,
+   "scen_p_home": 0.5000044969585583,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "02_optimised_weighted",
+   "stored_mu": -1.515109032909525,
+   "stored_p_home": 0.49970062495835127,
+   "base_mu": -1.5151090329095256,
+   "scen_mu": -1.5097560415882052,
+   "base_sd": 12.885764682474777,
+   "scen_sd": 12.885764682474777,
+   "base_p_home": 0.49970062495835116,
+   "scen_p_home": 0.49980669076718603,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "03_elo",
+   "stored_mu": -6.977554368111593,
+   "stored_p_home": 0.4862242131489725,
+   "base_mu": -6.977554368111593,
+   "scen_mu": -6.977554368111593,
+   "base_sd": 13.281820288743722,
+   "scen_sd": 13.281820288743722,
+   "base_p_home": 0.4862242131489725,
+   "scen_p_home": 0.4862242131489725,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "04_opp_adjusted_epa",
+   "stored_mu": -1.9031311829950004,
+   "stored_p_home": 0.498676761314628,
+   "base_mu": -1.9031311829950004,
+   "scen_mu": -1.9031311829950004,
+   "base_sd": 13.32531687444967,
+   "scen_sd": 13.32531687444967,
+   "base_p_home": 0.498676761314628,
+   "scen_p_home": 0.498676761314628,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "05_regularised_regression",
+   "stored_mu": -2.055522170439725,
+   "stored_p_home": 0.49088729238908796,
+   "base_mu": -2.0555221704397244,
+   "scen_mu": -1.920109988661741,
+   "base_sd": 12.764907562254493,
+   "scen_sd": 12.764907562254493,
+   "base_p_home": 0.49088729238908807,
+   "scen_p_home": 0.4931082480970992,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "06_gradient_boosting",
+   "stored_mu": -1.229533856657722,
+   "stored_p_home": 0.5021782361256777,
+   "base_mu": -1.229533856657722,
+   "scen_mu": -1.1735225411098265,
+   "base_sd": 14.26008752891245,
+   "scen_sd": 14.26008752891245,
+   "base_p_home": 0.5021782361256777,
+   "scen_p_home": 0.502629323323313,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "07_random_forest",
+   "stored_mu": -2.4059506345556,
+   "stored_p_home": 0.4948932722828456,
+   "base_mu": -2.4059506345555994,
+   "scen_mu": -1.5791047670207086,
+   "base_sd": 12.991034673831392,
+   "scen_sd": 12.989431186824715,
+   "base_p_home": 0.4948932722828457,
+   "scen_p_home": 0.499554026123766,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "08_bayesian_hierarchical",
+   "stored_mu": -1.0242823485610646,
+   "stored_p_home": 0.5005308269222078,
+   "base_mu": -1.0242156008996095,
+   "scen_mu": 0.38916003183675296,
+   "base_sd": 12.95892873799432,
+   "scen_sd": 13.033070462002689,
+   "base_p_home": 0.5005309011601173,
+   "scen_p_home": 0.5020960044644918,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "09_market_adjusted_margin",
+   "stored_mu": -2.1966213224293147,
+   "stored_p_home": 0.4866499161145514,
+   "base_mu": -2.1966213224293147,
+   "scen_mu": -2.243176722243277,
+   "base_sd": 12.751245801616225,
+   "scen_sd": 12.751245801616225,
+   "base_p_home": 0.4866499161145514,
+   "scen_p_home": 0.48575819376578744,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "10_ensemble",
+   "stored_mu": -2.0979825176673472,
+   "stored_p_home": 0.48756932675555104,
+   "base_p_home": 0.48756932675555115,
+   "scen_p_home": 0.4891056253785644,
+   "base_mu": null,
+   "scen_mu": null
+  }
+ ],
+ "diagnostics": {
+  "rebuild_vs_stored_max_abs_diff": 0.0,
+  "changed_features": {
+   "x_qb_epa": [
+    -0.030266071223530387,
+    0.04172659818161072
+   ],
+   "x_qb_cpoe": [
+    -8.059370438422365,
+    22.95784916567639
+   ],
+   "x_qb_avail": [
+    0.0008224371049395003,
+    0.07281510651008061
+   ],
+   "away_qb_db": [
+    8.0,
+    27.0
+   ],
+   "x2_qb_pressure": [
+    -0.03006820814080921,
+    -0.026070796622315442
+   ]
+  }
+ },
+ "note": "p_home = unconditional P(home covers) at the market line. Ensemble re-combines the re-fitted members' probabilities with that season's stacking weights (its mu/SD are not re-fitted).",
+ "params": {
+  "game_id": "2026_17_PIT_TEN",
+  "items": [
+   {
+    "type": "qb",
+    "team": "PIT",
+    "qb_id": "00-0040203"
+   }
+  ],
+  "label": "PIT starts Will Howard instead of Drew Allar",
+  "reason": "sources disagree: engine (as of lock)=Drew Allar, depth chart=Drew Allar, schedule listing=Will Howard, last starter=Will Howard"
+ },
+ "created_utc": "2026-12-29T21:17:28+00:00"
+}

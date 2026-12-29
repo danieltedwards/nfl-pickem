@@ -1,0 +1,198 @@
+{
+ "game_id": "2026_17_BUF_MIA",
+ "items": [
+  {
+   "type": "qb",
+   "team": "MIA",
+   "qb_id": "00-0038128"
+  }
+ ],
+ "line": -16.5,
+ "rows": [
+  {
+   "engine": "01_original_weighted",
+   "stored_mu": -16.83422489160628,
+   "stored_p_home": 0.4998703009212227,
+   "base_mu": -16.83422489160628,
+   "scen_mu": -16.764192115055216,
+   "base_sd": 12.884628297311346,
+   "scen_sd": 12.884628297311346,
+   "base_p_home": 0.4998703009212227,
+   "scen_p_home": 0.4998974777908774,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "02_optimised_weighted",
+   "stored_mu": -16.494415150982434,
+   "stored_p_home": 0.50011065993368,
+   "base_mu": -16.494415150982434,
+   "scen_mu": -16.499287891312388,
+   "base_sd": 12.885764682474777,
+   "scen_sd": 12.885764682474777,
+   "base_p_home": 0.50011065993368,
+   "scen_p_home": 0.5000141099430194,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "03_elo",
+   "stored_mu": -15.612349066360142,
+   "stored_p_home": 0.5022329498538838,
+   "base_mu": -15.612349066360142,
+   "scen_mu": -15.612349066360142,
+   "base_sd": 13.281820288743722,
+   "scen_sd": 13.281820288743722,
+   "base_p_home": 0.5022329498538838,
+   "scen_p_home": 0.5022329498538838,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "04_opp_adjusted_epa",
+   "stored_mu": -10.088614285550653,
+   "stored_p_home": 0.5210323773714925,
+   "base_mu": -10.088614285550651,
+   "scen_mu": -10.088614285550651,
+   "base_sd": 13.32531687444967,
+   "scen_sd": 13.32531687444967,
+   "base_p_home": 0.5210323773714925,
+   "scen_p_home": 0.5210323773714925,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "05_regularised_regression",
+   "stored_mu": -17.31675982273046,
+   "stored_p_home": 0.4866037097619464,
+   "base_mu": -17.316759822730464,
+   "scen_mu": -17.19835131322607,
+   "base_sd": 12.764907562254493,
+   "scen_sd": 12.764907562254493,
+   "base_p_home": 0.4866037097619463,
+   "scen_p_home": 0.4885450792699467,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "06_gradient_boosting",
+   "stored_mu": -9.104815871191363,
+   "stored_p_home": 0.5592784054093128,
+   "base_mu": -9.104815871191363,
+   "scen_mu": -9.022905957206353,
+   "base_sd": 14.26008752891245,
+   "scen_sd": 14.26008752891245,
+   "base_p_home": 0.5592784054093128,
+   "scen_p_home": 0.5599287079640235,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "07_random_forest",
+   "stored_mu": -8.590063094050265,
+   "stored_p_home": 0.5445099855315669,
+   "base_mu": -8.590063094050267,
+   "scen_mu": -8.590063094050267,
+   "base_sd": 12.97960342663473,
+   "scen_sd": 12.97960342663473,
+   "base_p_home": 0.5445099855315669,
+   "scen_p_home": 0.5445099855315669,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "08_bayesian_hierarchical",
+   "stored_mu": -8.84098239692285,
+   "stored_p_home": 0.5084810342947919,
+   "base_mu": -8.8409359696044,
+   "scen_mu": -7.623381161941151,
+   "base_sd": 13.057342047252794,
+   "scen_sd": 13.112987309175908,
+   "base_p_home": 0.5084810964995544,
+   "scen_p_home": 0.5097873066238902,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "09_market_adjusted_margin",
+   "stored_mu": -19.186059120866503,
+   "stored_p_home": 0.44869322397271305,
+   "base_mu": -19.186059120866503,
+   "scen_mu": -19.2005220680078,
+   "base_sd": 12.751245801616225,
+   "scen_sd": 12.751245801616225,
+   "base_p_home": 0.44869322397271305,
+   "scen_p_home": 0.4484189242654954,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "10_ensemble",
+   "stored_mu": -17.87927983898869,
+   "stored_p_home": 0.4702832631910005,
+   "base_p_home": 0.47028326319100033,
+   "scen_p_home": 0.47180344464268326,
+   "base_mu": null,
+   "scen_mu": null
+  }
+ ],
+ "diagnostics": {
+  "rebuild_vs_stored_max_abs_diff": 0.0,
+  "changed_features": {
+   "x_qb_epa": [
+    -0.2230090521175254,
+    -0.16099057052381832
+   ],
+   "x_qb_cpoe": [
+    -10.22627348043143,
+    -3.8065822642297085
+   ],
+   "home_qb_change": [
+    0.0,
+    1.0
+   ],
+   "x_qb_avail": [
+    0.0,
+    0.06201848159370706
+   ],
+   "home_qb_db": [
+    190.0,
+    466.0
+   ],
+   "x_qb_after_res_cr": [
+    -0.055847013931834666,
+    -0.05398694513526864
+   ],
+   "x2_qb_loc": [
+    0.014712641877460287,
+    -0.014371503592726587
+   ],
+   "x2_qb_role": [
+    0.002009983007759528,
+    -0.005137324575606058
+   ],
+   "x2_qb_after_loss": [
+    1.1120173198008489e-17,
+    -0.00944644370086003
+   ],
+   "x2_qb_pressure": [
+    -0.04179168094508556,
+    -0.06306907844666156
+   ]
+  }
+ },
+ "note": "p_home = unconditional P(home covers) at the market line. Ensemble re-combines the re-fitted members' probabilities with that season's stacking weights (its mu/SD are not re-fitted).",
+ "params": {
+  "game_id": "2026_17_BUF_MIA",
+  "items": [
+   {
+    "type": "qb",
+    "team": "MIA",
+    "qb_id": "00-0038128"
+   }
+  ],
+  "label": "MIA starts Malik Willis instead of Kyle McCord",
+  "reason": "sources disagree: engine (as of lock)=Kyle McCord, depth chart=Kyle McCord, schedule listing=Kyle McCord, last starter=Malik Willis"
+ },
+ "created_utc": "2026-12-29T21:17:11+00:00"
+}

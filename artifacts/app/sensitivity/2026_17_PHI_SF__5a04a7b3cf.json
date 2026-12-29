@@ -1,0 +1,198 @@
+{
+ "game_id": "2026_17_PHI_SF",
+ "items": [
+  {
+   "type": "qb",
+   "team": "PHI",
+   "qb_id": "00-0039398"
+  }
+ ],
+ "line": 16.5,
+ "rows": [
+  {
+   "engine": "01_original_weighted",
+   "stored_mu": 16.901699958844638,
+   "stored_p_home": 0.5001558834048452,
+   "base_mu": 16.901699958844638,
+   "scen_mu": 16.850244907804026,
+   "base_sd": 12.884628297311346,
+   "scen_sd": 12.884628297311346,
+   "base_p_home": 0.5001558834048452,
+   "scen_p_home": 0.500135915794812,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "02_optimised_weighted",
+   "stored_mu": 16.49354187125202,
+   "stored_p_home": 0.49987203663111274,
+   "base_mu": 16.49354187125202,
+   "scen_mu": 16.49798681225458,
+   "base_sd": 12.885764682474777,
+   "scen_sd": 12.885764682474777,
+   "base_p_home": 0.49987203663111274,
+   "scen_p_home": 0.49996011007193614,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "03_elo",
+   "stored_mu": 14.380597846671483,
+   "stored_p_home": 0.49466865785408165,
+   "base_mu": 14.380597846671483,
+   "scen_mu": 14.380597846671483,
+   "base_sd": 13.281820288743722,
+   "scen_sd": 13.281820288743722,
+   "base_p_home": 0.49466865785408165,
+   "scen_p_home": 0.49466865785408165,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "04_opp_adjusted_epa",
+   "stored_mu": 14.587571494825784,
+   "stored_p_home": 0.4937229555917926,
+   "base_mu": 14.587571494825784,
+   "scen_mu": 14.587571494825784,
+   "base_sd": 13.32531687444967,
+   "scen_sd": 13.32531687444967,
+   "base_p_home": 0.4937229555917926,
+   "scen_p_home": 0.4937229555917926,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "05_regularised_regression",
+   "stored_mu": 15.563870850231854,
+   "stored_p_home": 0.48464699636153824,
+   "base_mu": 15.563870850231854,
+   "scen_mu": 15.439168980587592,
+   "base_sd": 12.764907562254493,
+   "scen_sd": 12.764907562254493,
+   "base_p_home": 0.48464699636153824,
+   "scen_p_home": 0.48260337495915967,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "06_gradient_boosting",
+   "stored_mu": 14.039454754803572,
+   "stored_p_home": 0.4801939057113948,
+   "base_mu": 14.039454754803572,
+   "scen_mu": 12.937478617306367,
+   "base_sd": 14.26008752891245,
+   "scen_sd": 14.26008752891245,
+   "base_p_home": 0.4801939057113948,
+   "scen_p_home": 0.4713400148846126,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "07_random_forest",
+   "stored_mu": 14.340610073973137,
+   "stored_p_home": 0.4878146125630894,
+   "base_mu": 14.340610073973133,
+   "scen_mu": 14.168683811332942,
+   "base_sd": 12.974861734134603,
+   "scen_sd": 12.97628970399718,
+   "base_p_home": 0.4878146125630894,
+   "scen_p_home": 0.4868463148964348,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "08_bayesian_hierarchical",
+   "stored_mu": 5.8033254649760675,
+   "stored_p_home": 0.48821149877023506,
+   "base_mu": 5.803255575847323,
+   "scen_mu": 5.343354791352075,
+   "base_sd": 13.118436702308234,
+   "scen_sd": 13.122830251693285,
+   "base_p_home": 0.48821141212226804,
+   "scen_p_home": 0.4877088830597275,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "09_market_adjusted_margin",
+   "stored_mu": 15.992340593981021,
+   "stored_p_home": 0.4902701067812334,
+   "base_mu": 15.992340593981021,
+   "scen_mu": 15.91249806228538,
+   "base_sd": 12.751245801616225,
+   "scen_sd": 12.751245801616225,
+   "base_p_home": 0.4902701067812334,
+   "scen_p_home": 0.48874031244166577,
+   "base_p_push": 0.0,
+   "scen_p_push": 0.0
+  },
+  {
+   "engine": "10_ensemble",
+   "stored_mu": 15.692808365727782,
+   "stored_p_home": 0.48365323483584927,
+   "base_p_home": 0.48365323483584927,
+   "scen_p_home": 0.48139333702934467,
+   "base_mu": null,
+   "scen_mu": null
+  }
+ ],
+ "diagnostics": {
+  "rebuild_vs_stored_max_abs_diff": 0.0,
+  "changed_features": {
+   "x_qb_epa": [
+    0.20869757807731124,
+    0.1852730930665715
+   ],
+   "x_qb_cpoe": [
+    6.183628991509023,
+    6.713473668944152
+   ],
+   "away_qb_change": [
+    1.0,
+    0.0
+   ],
+   "x_qb_avail": [
+    0.02342448501073973,
+    0.0
+   ],
+   "away_qb_db": [
+    259.0,
+    233.0
+   ],
+   "x_qb_after_res_cr": [
+    0.11696122044657342,
+    0.03158528591395726
+   ],
+   "x2_qb_loc": [
+    0.01388625641784565,
+    -0.02610569021594109
+   ],
+   "x2_qb_role": [
+    0.057792451656438745,
+    -0.004874816633358786
+   ],
+   "x2_qb_after_loss": [
+    0.02316704481024772,
+    0.032466903934693474
+   ],
+   "x2_qb_pressure": [
+    0.005209618131400778,
+    0.014905972073732593
+   ]
+  }
+ },
+ "note": "p_home = unconditional P(home covers) at the market line. Ensemble re-combines the re-fitted members' probabilities with that season's stacking weights (its mu/SD are not re-fitted).",
+ "params": {
+  "game_id": "2026_17_PHI_SF",
+  "items": [
+   {
+    "type": "qb",
+    "team": "PHI",
+    "qb_id": "00-0039398"
+   }
+  ],
+  "label": "PHI starts Joe Milton III instead of Tanner McKee",
+  "reason": "sources disagree: engine (as of lock)=Tanner McKee, depth chart=Tanner McKee, schedule listing=Joe Milton III, last starter=Tanner McKee"
+ },
+ "created_utc": "2026-12-29T21:17:39+00:00"
+}
